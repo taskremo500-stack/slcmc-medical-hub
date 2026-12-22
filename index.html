@@ -53,31 +53,85 @@
       <article class="feature feature-dark" id="study">
         <div class="feature-top"><span class="feature-number">01 / LEARN</span><span class="feature-icon">▤</span></div>
         <h3>Study library</h3><p>Organise notes, revision guides, flashcards and past-paper resources by year and subject.</p>
-        <a href="#join" class="feature-link">Suggest a resource <span>↗</span></a><div class="feature-decoration papers"><i></i><i></i><i></i></div>
+        <a href="#study-room" class="feature-link">Explore resources <span>↗</span></a><div class="feature-decoration papers"><i></i><i></i><i></i></div>
       </article>
       <article class="feature feature-lime" id="clinical">
         <div class="feature-top"><span class="feature-number">02 / PRACTISE</span><span class="feature-icon">✚</span></div>
         <h3>Clinical skills</h3><p>Build confidence with OSCE checklists, practice questions and reviewed learning guides.</p>
-        <a href="#join" class="feature-link">Help create practice tools <span>↗</span></a><div class="feature-decoration pulse-ring">✚</div>
+        <a href="#clinical-lab" class="feature-link">Open practice checklist <span>↗</span></a><div class="feature-decoration pulse-ring">✚</div>
       </article>
       <article class="feature feature-peach" id="market">
         <div class="feature-top"><span class="feature-number">03 / EXCHANGE</span><span class="feature-icon">◇</span></div>
         <h3>Student marketplace</h3><p>Discover textbooks, lab coats, scrubs and useful student essentials from other students.</p>
-        <a href="#join" class="feature-link">List an item <span>↗</span></a><div class="feature-decoration market-shape">↗</div>
+        <a href="#market-board" class="feature-link">Browse listings <span>↗</span></a><div class="feature-decoration market-shape">↗</div>
       </article>
       <article class="feature feature-blue" id="community">
         <div class="feature-top"><span class="feature-number">04 / CONNECT</span><span class="feature-icon">◎</span></div>
         <h3>Student community</h3><p>Find study partners, share announcements and build supportive year-group connections.</p>
-        <a href="#join" class="feature-link">Join the conversation <span>↗</span></a><div class="feature-decoration community-shape"><i></i><i></i><i></i></div>
+        <a href="#community-board" class="feature-link">Open discussions <span>↗</span></a><div class="feature-decoration community-shape"><i></i><i></i><i></i></div>
       </article>
       <article class="feature feature-lavender" id="opportunities">
         <div class="feature-top"><span class="feature-number">05 / GROW</span><span class="feature-icon">↗</span></div>
         <h3>Opportunities board</h3><p>Find scholarships, research calls, conferences, workshops and career development resources.</p>
-        <a href="#join" class="feature-link">Share an opportunity <span>↗</span></a><div class="feature-decoration star-shape">✳</div>
+        <a href="#opportunity-board" class="feature-link">Explore opportunities <span>↗</span></a><div class="feature-decoration star-shape">✳</div>
       </article>
       <article class="feature feature-outline">
         <p class="eyebrow">MADE WITH STUDENTS</p><h3>Your ideas<br>belong here.</h3><p>Tell us what would make your day-to-day student experience better. The hub will grow from real student feedback.</p><a href="#join" class="button button-dark">Share your idea <span>→</span></a>
       </article>
+    </section>
+
+
+    <section class="workspace-section" id="study-room">
+      <div class="workspace-heading"><div><p class="eyebrow">01 / STUDY LIBRARY</p><h2>Find your next <em>revision resource.</em></h2></div><p>Browse a starter catalogue of learning resources. Search by topic or resource type.</p></div>
+      <div class="tool-panel">
+        <div class="filter-row"><input id="resourceSearch" type="search" placeholder="Search anatomy, pharmacology..." aria-label="Search study resources"><select id="resourceType" aria-label="Filter resource type"><option value="all">All resource types</option><option value="Notes">Notes</option><option value="Revision guide">Revision guides</option><option value="Past paper">Past papers</option></select></div>
+        <div class="resource-grid" id="resourceList">
+          <article class="resource-card" data-title="Human anatomy upper limb" data-type="Notes"><span class="resource-tag">NOTES</span><h3>Human Anatomy: Upper Limb</h3><p>Starter topic guide · Anatomy</p><span class="resource-meta">Sample catalogue item</span></article>
+          <article class="resource-card" data-title="Basic pharmacology principles" data-type="Revision guide"><span class="resource-tag">REVISION GUIDE</span><h3>Basic Pharmacology Principles</h3><p>Core concepts · Pharmacology</p><span class="resource-meta">Sample catalogue item</span></article>
+          <article class="resource-card" data-title="Foundations of nursing past paper" data-type="Past paper"><span class="resource-tag">PAST PAPER</span><h3>Foundations of Nursing</h3><p>Practice paper · Foundations</p><span class="resource-meta">Sample catalogue item</span></article>
+        </div><p class="tool-note" id="resourceCount" aria-live="polite">3 sample resources</p>
+      </div>
+    </section>
+
+    <section class="workspace-section soft-section" id="clinical-lab">
+      <div class="workspace-heading"><div><p class="eyebrow">02 / CLINICAL SKILLS</p><h2>Practise with <em>purpose.</em></h2></div><p>Use this starter checklist to structure your OSCE practice. Follow your school's current clinical guidance and supervisor instructions.</p></div>
+      <div class="clinical-layout">
+        <div class="tool-panel"><span class="resource-tag">OSCE PRACTICE CHECKLIST</span><h3>Basic patient interaction</h3><div class="checklist" id="osceChecklist">
+          <label><input type="checkbox"> Introduce yourself and confirm the patient's identity</label>
+          <label><input type="checkbox"> Explain the procedure and obtain consent</label>
+          <label><input type="checkbox"> Perform hand hygiene</label>
+          <label><input type="checkbox"> Ensure privacy, comfort and appropriate positioning</label>
+          <label><input type="checkbox"> Communicate clearly and respectfully throughout</label>
+          <label><input type="checkbox"> Summarise findings and thank the patient</label>
+        </div><div class="progress-track"><span id="osceProgress"></span></div><p class="tool-note" id="osceCount" aria-live="polite">0 of 6 steps completed</p></div>
+        <div class="clinical-tip"><span class="feature-icon">✚</span><h3>Practice reminder</h3><p>Practise with a classmate, explain each action aloud and ask for feedback. This checklist is an educational aid, not a substitute for formal training or clinical supervision.</p></div>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="market-board">
+      <div class="workspace-heading"><div><p class="eyebrow">03 / STUDENT MARKETPLACE</p><h2>Pass useful things <em>forward.</em></h2></div><p>A starter noticeboard for student essentials. Listings added here are only visible in this browser preview.</p></div>
+      <div class="market-layout">
+        <form class="tool-panel mini-form" id="marketForm"><h3>Add a sample listing</h3><label for="itemName">Item name</label><input id="itemName" required maxlength="60" placeholder="e.g. Anatomy textbook"><label for="itemPrice">Price (KSh)</label><input id="itemPrice" type="number" min="0" step="1" required placeholder="e.g. 1200"><label for="itemCondition">Condition</label><select id="itemCondition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select><button class="button button-dark" type="submit">Add preview listing →</button><p class="tool-note">Do not include phone numbers or private details in this public preview.</p></form>
+        <div class="listing-area"><div class="listing-toolbar"><h3>Student listings</h3><span class="resource-tag">DEMO BOARD</span></div><div class="listing-grid" id="listingGrid"><article class="listing-card"><span class="resource-tag">SAMPLE</span><h3>Medical textbook</h3><p>Good condition · Example listing</p><strong>KSh 1,000</strong></article><article class="listing-card"><span class="resource-tag">SAMPLE</span><h3>White lab coat</h3><p>Like new · Example listing</p><strong>KSh 800</strong></article></div></div>
+      </div>
+    </section>
+
+    <section class="workspace-section soft-section" id="community-board">
+      <div class="workspace-heading"><div><p class="eyebrow">04 / STUDENT COMMUNITY</p><h2>Good learning happens <em>together.</em></h2></div><p>Start a sample discussion, share a study tip or ask a general campus question. Posts stay in this browser preview.</p></div>
+      <div class="community-layout">
+        <form class="tool-panel mini-form" id="postForm"><h3>Start a discussion</h3><label for="postTopic">Topic</label><select id="postTopic"><option>Study group</option><option>Question for classmates</option><option>Campus notice</option><option>Study tip</option></select><label for="postText">Your post</label><textarea id="postText" required maxlength="500" rows="4" placeholder="Share something helpful..."></textarea><button class="button button-dark" type="submit">Publish preview post →</button></form>
+        <div class="discussion-area"><h3>Recent discussions</h3><div id="postList" class="post-list"><article class="post-card"><span class="resource-tag">STUDY TIP</span><p>Try explaining a difficult topic in your own words, then review what you missed.</p><small>Example community post</small></article><article class="post-card"><span class="resource-tag">STUDY GROUP</span><p>Which subjects would you like to revise together this week?</p><small>Example community post</small></article></div></div>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="opportunity-board">
+      <div class="workspace-heading"><div><p class="eyebrow">05 / OPPORTUNITIES</p><h2>Keep an eye on <em>what's next.</em></h2></div><p>A place for scholarships, conferences, research and training opportunities. Verify every detail with the organiser before applying.</p></div>
+      <div class="opportunity-grid">
+        <article class="opportunity-card"><span class="resource-tag">SCHOLARSHIPS</span><h3>Scholarship announcements</h3><p>Look for current funding notices from universities, foundations and recognised education organisations.</p><span class="resource-meta">Check eligibility and closing dates</span></article>
+        <article class="opportunity-card"><span class="resource-tag">RESEARCH</span><h3>Research and student projects</h3><p>Explore supervised research, student conferences and opportunities to learn research methods.</p><span class="resource-meta">Confirm supervisor and requirements</span></article>
+        <article class="opportunity-card"><span class="resource-tag">TRAINING</span><h3>Workshops and conferences</h3><p>Find clinical skills workshops, professional events and continuing learning opportunities.</p><span class="resource-meta">Verify dates, venue and fees</span></article>
+      </div>
+      <p class="tool-note opportunity-disclaimer">These are opportunity categories, not verified live vacancies or scholarship offers. We will connect a reviewed opportunities feed in a later build.</p>
     </section>
 
     <section class="section how-section">
