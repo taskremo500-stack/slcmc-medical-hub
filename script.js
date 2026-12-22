@@ -41,24 +41,29 @@ if (form) {
 }
 
 
-// Study library search and resource-type filter.
+// Study library search, course and resource-type filters.
 const resourceSearch = document.querySelector("#resourceSearch");
+const resourceCourse = document.querySelector("#resourceCourse");
 const resourceType = document.querySelector("#resourceType");
 const resourceCards = [...document.querySelectorAll(".resource-card[data-title]")];
 const resourceCount = document.querySelector("#resourceCount");
 function filterResources() {
   const term = (resourceSearch?.value || "").trim().toLowerCase();
+  const course = resourceCourse?.value || "all";
   const type = resourceType?.value || "all";
   let visible = 0;
   resourceCards.forEach(card => {
-    const match = card.dataset.title.toLowerCase().includes(term) &&
-      (type === "all" || card.dataset.type === type);
+    const matchesTerm = card.dataset.title.toLowerCase().includes(term);
+    const matchesCourse = course === "all" || card.dataset.course === course;
+    const matchesType = type === "all" || card.dataset.type === type;
+    const match = matchesTerm && matchesCourse && matchesType;
     card.hidden = !match;
     if (match) visible++;
   });
-  if (resourceCount) resourceCount.textContent = visible + " sample resource" + (visible === 1 ? "" : "s") + " shown";
+  if (resourceCount) resourceCount.textContent = visible + " sample resource" + (visible === 1 ? "" : "s") + " shown. Real learning files will be added after review.";
 }
 resourceSearch?.addEventListener("input", filterResources);
+resourceCourse?.addEventListener("change", filterResources);
 resourceType?.addEventListener("change", filterResources);
 
 // OSCE checklist progress.
