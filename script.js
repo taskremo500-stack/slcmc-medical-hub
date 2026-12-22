@@ -39,3 +39,84 @@ if (form) {
     }
   });
 }
+
+
+// Study library search and resource-type filter.
+const resourceSearch = document.querySelector("#resourceSearch");
+const resourceType = document.querySelector("#resourceType");
+const resourceCards = [...document.querySelectorAll(".resource-card[data-title]")];
+const resourceCount = document.querySelector("#resourceCount");
+function filterResources() {
+  const term = (resourceSearch?.value || "").trim().toLowerCase();
+  const type = resourceType?.value || "all";
+  let visible = 0;
+  resourceCards.forEach(card => {
+    const match = card.dataset.title.toLowerCase().includes(term) &&
+      (type === "all" || card.dataset.type === type);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  if (resourceCount) resourceCount.textContent = visible + " sample resource" + (visible === 1 ? "" : "s") + " shown";
+}
+resourceSearch?.addEventListener("input", filterResources);
+resourceType?.addEventListener("change", filterResources);
+
+// OSCE checklist progress.
+const checklist = document.querySelector("#osceChecklist");
+const osceProgress = document.querySelector("#osceProgress");
+const osceCount = document.querySelector("#osceCount");
+function updateOsceProgress() {
+  if (!checklist) return;
+  const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
+  const completed = boxes.filter(box => box.checked).length;
+  if (osceProgress) osceProgress.style.width = (completed / boxes.length * 100) + "%";
+  if (osceCount) osceCount.textContent = completed + " of " + boxes.length + " steps completed";
+}
+checklist?.addEventListener("change", updateOsceProgress);
+
+// Marketplace preview: listings are held in this page only and are not shared.
+const marketForm = document.querySelector("#marketForm");
+const listingGrid = document.querySelector("#listingGrid");
+marketForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.querySelector("#itemName").value.trim();
+  const price = Number(document.querySelector("#itemPrice").value);
+  const condition = document.querySelector("#itemCondition").value;
+  if (!name || !Number.isFinite(price) || price < 0) return;
+  const card = document.createElement("article");
+  card.className = "listing-card";
+  const tag = document.createElement("span");
+  tag.className = "resource-tag";
+  tag.textContent = "YOUR PREVIEW";
+  const title = document.createElement("h3");
+  title.textContent = name;
+  const details = document.createElement("p");
+  details.textContent = condition + " · Local preview only";
+  const amount = document.createElement("strong");
+  amount.textContent = "KSh " + price.toLocaleString("en-KE");
+  card.append(tag, title, details, amount);
+  listingGrid.prepend(card);
+  marketForm.reset();
+});
+
+// Community preview: posts are visible only until this page is refreshed.
+const postForm = document.querySelector("#postForm");
+const postList = document.querySelector("#postList");
+postForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  const topic = document.querySelector("#postTopic").value;
+  const message = document.querySelector("#postText").value.trim();
+  if (!message) return;
+  const card = document.createElement("article");
+  card.className = "post-card";
+  const tag = document.createElement("span");
+  tag.className = "resource-tag";
+  tag.textContent = topic.toUpperCase();
+  const body = document.createElement("p");
+  body.textContent = message;
+  const note = document.createElement("small");
+  note.textContent = "Your local preview post";
+  card.append(tag, body, note);
+  postList.prepend(card);
+  postForm.reset();
+});
