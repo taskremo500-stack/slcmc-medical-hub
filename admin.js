@@ -7,7 +7,9 @@ const uploadForm = document.querySelector("#adminUploadForm");
 const statusBox = document.querySelector("#adminStatus");
 const fileList = document.querySelector("#adminFileList");
 const logoutButton = document.querySelector("#adminLogout");
+const courseSelect = document.querySelector("#adminCourse");
 const blockSelect = document.querySelector("#adminBlock");
+const blockField = document.querySelector("#nursingBlockField");
 const fileInput = document.querySelector("#pdfFile");
 
 function setStatus(message, isError = false) {
@@ -16,6 +18,11 @@ function setStatus(message, isError = false) {
 }
 function safeName(name) {
   return name.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100) || "lecture-notes.pdf";
+}
+function selectedFolder() {
+  return courseSelect.value === "nursing"
+    ? "block-" + blockSelect.value
+    : courseSelect.value;
 }
 function showSignedIn() {
   loginPanel.hidden = true;
@@ -71,13 +78,14 @@ uploadForm.addEventListener("submit", async event => {
     return setStatus("Administrator sign-in required.", true);
   }
   const file = fileInput.files[0];
-  const block = blockSelect.value;
+  const folder = selectedFolder();
+  const courseLabel = courseSelect.options[courseSelect.selectedIndex].text;
   if (!file) return setStatus("Choose a PDF first.", true);
   if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
     return setStatus("Please choose a PDF file only.", true);
   }
   if (file.size > 50 * 1024 * 1024) return setStatus("This PDF is larger than the 50 MB upload limit.", true);
-  const path = `block-${block}/${Date.now()}-${safeName(file.name)}`;
+  const path = folder + "/" + Date.now() + "-" + safeName(file.name);
   const button = uploadForm.querySelector("button[type=submit]");
   button.disabled = true;
   setStatus("Uploading PDF… please wait.");
@@ -89,14 +97,15 @@ uploadForm.addEventListener("submit", async event => {
   button.disabled = false;
   if (error) return setStatus(error.message, true);
   uploadForm.reset();
-  setStatus("PDF uploaded to Nursing Block " + block + ".");
+  blockField.hidden = courseSelect.value !== "nursing";
+  setStatus("PDF uploaded to " + courseLabel + (courseSelect.value === "nursing" ? " Block " + blockSelect.value : "") + ".");
   await refreshFiles();
 });
 
 async function refreshFiles() {
   fileList.replaceChildren();
-  const block = blockSelect.value;
-  const { data, error } = await supabase.storage.from("nursing-documents").list("block-" + block, {
+  const folder = selectedFolder();
+  const { data, error } = await supabase.storage.from("nursing-documents").list(folder, {
     limit: 100,
     sortBy: { column: "name", order: "asc" }
   });
@@ -104,12 +113,12 @@ async function refreshFiles() {
   if (!data?.length) {
     const empty = document.createElement("p");
     empty.className = "admin-empty";
-    empty.textContent = "No PDFs uploaded to this block yet.";
+    empty.textContent = "No PDFs uploaded here yet.";
     fileList.append(empty);
     return;
   }
   for (const file of data.filter(item => item.id)) {
-    const path = "block-" + block + "/" + file.name;
+    const path = folder + "/" + file.name;
     const row = document.createElement("div");
     row.className = "admin-file-row";
     const name = document.createElement("span");
@@ -129,6 +138,11 @@ async function refreshFiles() {
     fileList.append(row);
   }
 }
+function updateCourseControls() {
+  blockField.hidden = courseSelect.value !== "nursing";
+  refreshFiles();
+}
+courseSelect.addEventListener("change", updateCourseControls);
 blockSelect.addEventListener("change", refreshFiles);
 supabase.auth.onAuthStateChange((_event, session) => {
   if (!session) showSignedOut();
