@@ -3,6 +3,8 @@ import { supabase, ADMIN_USER_ID } from "./supabase-client.js";
 const loginPanel = document.querySelector("#adminLoginPanel");
 const uploadPanel = document.querySelector("#adminUploadPanel");
 const marketAdminPanel = document.querySelector("#marketAdminPanel");
+const communityAdminPanel = document.querySelector("#communityAdminPanel");
+const communityAdminList = document.querySelector("#communityAdminList");
 const loginForm = document.querySelector("#adminLoginForm");
 const uploadForm = document.querySelector("#adminUploadForm");
 const statusBox = document.querySelector("#adminStatus");
@@ -29,13 +31,17 @@ function showSignedIn() {
   loginPanel.hidden = true;
   uploadPanel.hidden = false;
   if (marketAdminPanel) marketAdminPanel.hidden = false;
+  if (communityAdminPanel) communityAdminPanel.hidden = false;
   refreshMarketplaceAdmin();
+  refreshCommunityMessages();
 }
 function showSignedOut() {
   loginPanel.hidden = false;
   uploadPanel.hidden = true;
   if (marketAdminPanel) marketAdminPanel.hidden = true;
+  if (communityAdminPanel) communityAdminPanel.hidden = true;
   fileList.replaceChildren();
+  communityAdminList?.replaceChildren();
 }
 async function checkSession() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -233,3 +239,36 @@ marketAdminForm?.addEventListener("submit", async event => {
   marketAdminMessage("Published successfully. The item is now available on the Marketplace page.");
   await refreshMarketplaceAdmin();
 });
+
+
+// Administrator-only community message moderation.
+async function refreshCommunityMessages() {
+  if (!communityAdminList) return;
+  communityAdminList.replaceChildren();
+  const { data, error } = await supabase.from("community_messages")
+    .select("id, sender_name, message_text, voice_path, attachment_path, attachment_name, created_at")
+    .order("created_at", { ascending: false }).limit(100);
+  if (error) { communityAdminList.textContent = error.message; return; }
+  if (!data?.length) { communityAdminList.textContent = "No community messages yet."; return; }
+  for (const item of data) {
+    const row = document.createElement("div"); row.className = "admin-file-row";
+    const label = document.createElement("span");
+    const preview = item.message_text || (item.voice_path ? "[Voice note]" : "[PDF attachment]");
+    label.textContent = (item.sender_name || "Student") + " · " + preview.slice(0, 110) + " · " + new Date(item.created_at).toLocaleString();
+    const remove = document.createElement("button"); remove.type = "button"; remove.className = "admin-delete-button"; remove.textContent = "Delete message";
+    remove.addEventListener("click", async () => {
+      if (!confirm("Permanently delete this community message and its attached voice/PDF file?")) return;
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user?.id !== ADMIN_USER_ID) return setStatus("Administrator sign-in required.", true);
+      const { error: deleteError } = await supabase.from("community_messages").delete().eq("id", item.id);
+      if (deleteError) return setStatus(deleteError.message, true);
+      const paths = [];
+      if (item.voice_path) paths.push({ bucket: "community-voice-notes", path: item.voice_path });
+      if (item.attachment_path) paths.push({ bucket: "community-study-files", path: item.attachment_path });
+      for (const file of paths) await supabase.storage.from(file.bucket).remove([file.path]);
+      setStatus("Community message deleted.");
+      await refreshCommunityMessages();
+    });
+    row.append(label, remove); communityAdminList.append(row);
+  }
+}
