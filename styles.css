@@ -386,3 +386,45 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 @media(max-width:850px){.osce-station-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.osce-station-grid{grid-template-columns:1fr}.osce-station-card{min-height:0;padding:22px}.osce-practice-layout{gap:14px}}
 @media(prefers-reduced-motion:reduce){.osce-check-panel .progress-track span{transition:none}}
+
+/* Searchable clinical procedures library */
+.procedure-library{max-width:1440px;margin:0 auto}
+.procedure-safety{background:#fff1e8;border-left:4px solid #c97848;padding:19px 22px;margin-bottom:28px}
+.procedure-safety strong{font:750 15px var(--display)}
+.procedure-safety p{font-size:12px;line-height:1.8;color:#725b4f;margin:7px 0 0}
+.procedure-search-wrap{max-width:760px;margin:0 auto 28px}
+.procedure-search-wrap>label{display:block;font-size:12px;font-weight:700;margin-bottom:9px}
+.procedure-search-line{display:flex;gap:9px}
+.procedure-search-line input{flex:1;min-width:0;border:1px solid #cbd7d1;background:#fff;padding:15px 16px;font:13px var(--sans);color:var(--ink)}
+.procedure-search-line input:focus{outline:2px solid #a8c44a;outline-offset:2px}
+.procedure-search-line .button{white-space:nowrap}
+.procedure-count{font-size:11px;color:var(--muted);margin:10px 0}
+.procedure-list{display:grid;gap:10px;max-width:980px;margin:0 auto}
+.procedure-entry{background:#fff;border:1px solid var(--line)}
+.procedure-entry[hidden]{display:none}
+.procedure-entry summary{list-style:none;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;padding:19px 21px;cursor:pointer}
+.procedure-entry summary::-webkit-details-marker{display:none}
+.procedure-entry summary:focus-visible{outline:2px solid #8ba72f;outline-offset:-3px}
+.procedure-number{font:11px var(--mono);color:#8ba72f}
+.procedure-entry summary strong,.procedure-entry summary small{display:block}
+.procedure-entry summary strong{font:750 16px var(--display)}
+.procedure-entry summary small{font-size:10px;color:var(--muted);margin-top:5px}
+.procedure-open{font-size:11px;font-weight:700;color:#6e8b20}
+.procedure-entry details[open] .procedure-open{color:#a65b36}
+.procedure-body{border-top:1px solid var(--line);padding:22px 7% 28px}
+.procedure-body h3{font:750 15px var(--display);margin:20px 0 8px}
+.procedure-body h3:first-child{margin-top:0}
+.procedure-body p,.procedure-body li{font-size:12px;line-height:1.8;color:#4f6467}
+.procedure-body ul,.procedure-body ol{padding-left:21px;margin:8px 0}
+.procedure-body li{padding:2px 0 2px 3px}
+.procedure-caution{background:#fff5e7;padding:12px 14px;border-left:3px solid #d29a3b}
+.procedure-no-results{text-align:center;color:var(--muted);font-size:13px;padding:28px}
+.procedure-source-note{max-width:980px;margin:28px auto 0;padding:18px 20px;border:1px solid var(--line);background:#edf0e9}
+.procedure-source-note strong{font:750 13px var(--display)}
+.procedure-source-note p{font-size:11px;line-height:1.7;color:var(--muted);margin:7px 0 0}
+.procedure-promo{background:#e9ece5}
+.procedure-promo-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.procedure-promo-inner h2{font:800 clamp(30px,4vw,43px)/1.1 var(--display);letter-spacing:-.05em;margin:0}
+.procedure-promo-inner h2 em{font-style:normal;color:#8ba72f}
+.procedure-promo-inner p:not(.eyebrow){max-width:520px;font-size:13px;line-height:1.8;color:var(--muted)}
+@media(max-width:680px){.procedure-entry summary{grid-template-columns:28px 1fr;gap:10px;padding:16px}.procedure-open{grid-column:2}.procedure-body{padding:18px}.procedure-search-line{flex-wrap:wrap}.procedure-search-line input{flex-basis:100%}.procedure-promo-inner{display:block}.procedure-promo-inner .button{margin-top:10px}}
