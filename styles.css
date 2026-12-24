@@ -279,3 +279,24 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 @media(max-width:900px){.home-hero{min-height:590px}.hero-tag-one{left:-4px}.hero-tag-two{right:-4px}}
 @media(max-width:680px){.home-hero{padding-top:58px;padding-bottom:35px}.home-hero .eyebrow{font-size:8px;letter-spacing:.08em}.home-hero h1{font-size:clamp(44px,12vw,60px)}.home-hero .hero-intro{font-size:13px}.home-hero-art{min-height:315px;height:315px;margin-top:22px}.home-hero-art .orbit-one{width:285px;height:285px}.home-hero-art .orbit-two{width:220px;height:220px}.home-hero-art .hero-logo-wrap{width:235px;padding:17px}.hero-float-tag{padding:8px 10px;gap:7px}.hero-float-tag>span:first-child{width:28px;height:28px;font-size:16px}.hero-float-tag b{font-size:8px}.hero-float-tag small{font-size:8px}.hero-tag-one{left:-5px;top:18px}.hero-tag-two{right:-5px;bottom:20px}.hero-side-note{display:none}}
 @media(prefers-reduced-motion:reduce){.home-hero-art .orbit-one,.home-hero-art .orbit-two,.home-hero-art .hero-logo-wrap,.hero-float-tag{animation:none!important}}
+
+
+/* Shared navigation: clearly identify the page currently open. */
+.main-nav a.active,
+.main-nav a[aria-current="page"]{
+  color:#103b4a;
+  background:#edf4e6;
+  box-shadow:inset 0 -2px 0 #b7d36b;
+  border-radius:5px;
+}
+.main-nav a:focus-visible,
+.brand:focus-visible,
+.header-cta:focus-visible,
+.menu-toggle:focus-visible{
+  outline:3px solid #b7d36b;
+  outline-offset:3px;
+}
+@media(max-width:900px){
+  .main-nav a.active,
+  .main-nav a[aria-current="page"]{background:rgba(183,211,107,.16);box-shadow:inset 3px 0 #b7d36b}
+}
