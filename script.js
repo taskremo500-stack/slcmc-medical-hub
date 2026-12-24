@@ -185,3 +185,112 @@ document.querySelectorAll(".chapter-card[href^='#']").forEach(card => card.addEv
   const target = document.querySelector(card.getAttribute("href"));
   if (target) { event.preventDefault(); target.scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"",card.getAttribute("href")); }
 }));
+
+
+// Site-wide live search: show matching destinations while the visitor types.
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header || header.querySelector("#siteSearch")) return;
+  const destinations = [
+    { title: "Home", detail: "SLCMC Medical Hub", url: "index.html", terms: "welcome homepage hub" },
+    { title: "Study Library", detail: "Course notes, revision resources and past papers", url: "study.html", terms: "study notes revision past papers resources library" },
+    { title: "Clinical Medicine", detail: "Clinical Medicine course resources", url: "clinical-medicine.html", terms: "clinical medicine course notes" },
+    { title: "Nursing", detail: "Nursing course resources and blocks", url: "nursing.html", terms: "nursing course notes blocks" },
+    { title: "Nursing Block 0", detail: "Nursing learning resources", url: "nursing-block-0.html", terms: "nursing block zero 0" },
+    { title: "Nursing Block 1", detail: "Nursing learning resources", url: "nursing-block-1.html", terms: "nursing block one 1" },
+    { title: "Nursing Block 2", detail: "Nursing learning resources", url: "nursing-block-2.html", terms: "nursing block two 2" },
+    { title: "Nursing Block 3", detail: "Nursing learning resources", url: "nursing-block-3.html", terms: "nursing block three 3" },
+    { title: "Nursing Block 4", detail: "Nursing learning resources", url: "nursing-block-4.html", terms: "nursing block four 4" },
+    { title: "Nursing Block 5", detail: "Nursing learning resources", url: "nursing-block-5.html", terms: "nursing block five 5" },
+    { title: "Theatre Technology", detail: "Theatre Technology course resources", url: "theatre-technology.html", terms: "theatre technology course notes" },
+    { title: "Clinical Skills", detail: "OSCE practice and clinical learning", url: "clinical.html", terms: "clinical skills osce practice examination" },
+    { title: "Clinical Procedures", detail: "Search step-by-step clinical procedure guides", url: "procedures.html", terms: "procedures checklist clinical skills infection control wound care oxygen medication injection intravenous tubes ng tube" },
+    { title: "Marketplace", detail: "Student books, uniforms and essentials", url: "marketplace.html", terms: "marketplace buy sell books uniforms" },
+    { title: "Community", detail: "Student discussions and study groups", url: "community.html", terms: "community discussions forum announcements groups" },
+    { title: "Opportunities", detail: "Scholarships, internships and research", url: "opportunities.html", terms: "scholarships internship research jobs opportunities" },
+    { title: "About the Hub", detail: "About SLCMC Medical Hub and contributing", url: "about.html", terms: "about contact contribute purpose" }
+  ];
+  const wrap = document.createElement("div");
+  wrap.className = "site-search";
+  wrap.id = "siteSearch";
+  const label = document.createElement("label");
+  label.className = "visually-hidden";
+  label.htmlFor = "siteSearchInput";
+  label.textContent = "Search the Medical Hub";
+  const input = document.createElement("input");
+  input.id = "siteSearchInput";
+  input.type = "search";
+  input.placeholder = "Search the hub...";
+  input.autocomplete = "off";
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-controls", "siteSearchResults");
+  const results = document.createElement("div");
+  results.className = "site-search-results";
+  results.id = "siteSearchResults";
+  results.setAttribute("role", "listbox");
+  results.hidden = true;
+  wrap.append(label, input, results);
+  const cta = header.querySelector(".header-cta");
+  header.insertBefore(wrap, cta || null);
+
+  let activeIndex = -1;
+  let matches = [];
+  function closeResults() {
+    results.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    activeIndex = -1;
+  }
+  function renderResults() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    activeIndex = -1;
+    if (!query) { closeResults(); return; }
+    matches = destinations.filter(item => (item.title + " " + item.detail + " " + item.terms).toLowerCase().includes(query)).slice(0, 7);
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "site-search-empty";
+      empty.textContent = "No matching pages found. Try another word.";
+      results.append(empty);
+    } else {
+      matches.forEach((item, index) => {
+        const link = document.createElement("a");
+        link.className = "site-search-result";
+        link.href = item.url;
+        link.id = "siteSearchOption" + index;
+        link.setAttribute("role", "option");
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+        const detail = document.createElement("small");
+        detail.textContent = item.detail;
+        link.append(title, detail);
+        results.append(link);
+      });
+    }
+    results.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function activate(index) {
+    const options = [...results.querySelectorAll(".site-search-result")];
+    if (!options.length) return;
+    activeIndex = (index + options.length) % options.length;
+    options.forEach((option, i) => {
+      option.classList.toggle("is-active", i === activeIndex);
+      option.setAttribute("aria-selected", String(i === activeIndex));
+    });
+    input.setAttribute("aria-activedescendant", options[activeIndex].id);
+  }
+  input.addEventListener("input", renderResults);
+  input.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" && !results.hidden) { event.preventDefault(); activate(activeIndex + 1); }
+    else if (event.key === "ArrowUp" && !results.hidden) { event.preventDefault(); activate(activeIndex < 0 ? results.querySelectorAll(".site-search-result").length - 1 : activeIndex - 1); }
+    else if (event.key === "Enter" && !results.hidden) {
+      const options = [...results.querySelectorAll(".site-search-result")];
+      if (activeIndex >= 0 && options[activeIndex]) { event.preventDefault(); window.location.href = options[activeIndex].href; }
+      else if (options.length === 1) { event.preventDefault(); window.location.href = options[0].href; }
+    } else if (event.key === "Escape") closeResults();
+  });
+  document.addEventListener("click", event => { if (!wrap.contains(event.target)) closeResults(); });
+})();
