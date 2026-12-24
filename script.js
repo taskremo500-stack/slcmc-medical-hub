@@ -181,7 +181,7 @@ marketForm?.addEventListener("submit", event => {
   ].join("\n");
   const url = "https://wa.me/" + marketWhatsAppNumber + "?text=" + encodeURIComponent(message);
   if (marketFormStatus) marketFormStatus.textContent = "WhatsApp is opening. Attach the selected photo in the chat, then press Send. Your item is not published until approved by the administrator.";
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.location.href = url;
 });
 filterMarketListings();
 
