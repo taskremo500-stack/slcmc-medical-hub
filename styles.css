@@ -644,3 +644,11 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
  .community-composer-tools .button{min-width:90px}
  .community-voice-preview audio{flex-basis:100%;order:3}
 }
+
+/* Community PDF attachments and admin moderation */
+.community-attachment-input{max-width:100%;padding:8px;border:1px dashed #cbd9ce;border-radius:8px;background:#f8fbf8;font:11px var(--sans)}
+.community-attachment-link{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:10px 13px;border-radius:8px;background:#edf5ed;color:#285d3d;font-size:12px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.community-attachment-link:hover{text-decoration:underline;background:#e2efe2}
+.admin-panel .admin-file-row{gap:12px;align-items:center}
+.admin-panel .admin-file-row>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){.community-attachment-input{width:100%}}
