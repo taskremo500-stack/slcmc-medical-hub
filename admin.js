@@ -2,6 +2,7 @@ import { supabase, ADMIN_USER_ID } from "./supabase-client.js";
 
 const loginPanel = document.querySelector("#adminLoginPanel");
 const uploadPanel = document.querySelector("#adminUploadPanel");
+const marketAdminPanel = document.querySelector("#marketAdminPanel");
 const loginForm = document.querySelector("#adminLoginForm");
 const uploadForm = document.querySelector("#adminUploadForm");
 const statusBox = document.querySelector("#adminStatus");
@@ -27,11 +28,13 @@ function selectedFolder() {
 function showSignedIn() {
   loginPanel.hidden = true;
   uploadPanel.hidden = false;
+  if (marketAdminPanel) marketAdminPanel.hidden = false;
   refreshMarketplaceAdmin();
 }
 function showSignedOut() {
   loginPanel.hidden = false;
   uploadPanel.hidden = true;
+  if (marketAdminPanel) marketAdminPanel.hidden = true;
   fileList.replaceChildren();
 }
 async function checkSession() {
