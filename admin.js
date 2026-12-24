@@ -27,6 +27,7 @@ function selectedFolder() {
 function showSignedIn() {
   loginPanel.hidden = true;
   uploadPanel.hidden = false;
+  refreshMarketplaceAdmin();
 }
 function showSignedOut() {
   loginPanel.hidden = false;
