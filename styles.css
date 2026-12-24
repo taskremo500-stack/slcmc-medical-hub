@@ -198,3 +198,23 @@ a:focus-visible,button:focus-visible{outline:3px solid #9ab83d;outline-offset:4p
 .home-service-card:focus-visible{outline:3px solid #9ab83d;outline-offset:3px}
 @media(max-width:900px){.home-services{padding-left:7%;padding-right:7%}.home-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-services{padding:65px 6% 72px}.home-services-heading{margin-bottom:27px}.home-services-grid{grid-template-columns:1fr;gap:13px}.home-service-card{min-height:230px;padding:23px}.home-service-card h3{font-size:21px}}
+
+
+/* Playful animated emoji stickers for the six homepage service cards */
+.home-service-card{position:relative;isolation:isolate;overflow:hidden}
+.home-service-card:before{content:"";position:absolute;width:116px;height:116px;right:-44px;top:-44px;border-radius:50%;background:color-mix(in srgb,var(--card-accent) 9%,white);z-index:-1;transition:transform .35s ease}
+.home-service-card:hover:before{transform:scale(1.35)}
+.service-icon{font-family:var(--sans);font-size:25px;animation:icon-bob 3.4s ease-in-out infinite;transform-origin:center}
+.service-sticker{position:absolute;right:23px;top:22px;font-size:25px;line-height:1;filter:drop-shadow(0 3px 3px rgba(16,47,56,.12));animation:sticker-float 3.8s ease-in-out infinite}
+.home-service-card:nth-child(2) .service-sticker{animation-delay:.45s}
+.home-service-card:nth-child(3) .service-sticker{animation-delay:.9s}
+.home-service-card:nth-child(4) .service-sticker{animation-delay:1.2s}
+.home-service-card:nth-child(5) .service-sticker{animation-delay:.7s}
+.home-service-card:nth-child(6) .service-sticker{animation-delay:1.5s}
+.home-service-card:hover .service-sticker{animation:sticker-pop .55s ease-in-out}
+.home-service-card:hover .service-icon{animation:icon-wiggle .55s ease-in-out}
+@keyframes sticker-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+@keyframes icon-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sticker-pop{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.25) rotate(12deg)}70%{transform:scale(.94) rotate(-8deg)}}
+@keyframes icon-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.service-icon,.service-sticker{animation:none!important}.home-service-card:before{transition:none}}
