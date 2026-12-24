@@ -157,31 +157,92 @@ document.querySelectorAll("#mainNav a[href]").forEach(link => {
   }
 });
 
-/* Search the clinical procedures library and keep chapter sections tidy. */
+/* Search the clinical procedures library and jump directly to a selected guide. */
 const procedureSearch = document.querySelector("#procedureSearch");
 const procedureClear = document.querySelector("#procedureClear");
 const procedureEntries = [...document.querySelectorAll(".procedure-directory .procedure-entry")];
 const procedureSections = [...document.querySelectorAll(".procedure-directory[id]")];
 const procedureCount = document.querySelector("#procedureCount");
+const procedureSearchResults = document.querySelector("#procedureSearchResults");
+
+procedureEntries.forEach((entry, index) => {
+  if (!entry.id) entry.id = "procedure-guide-" + (index + 1);
+});
+
 function filterProcedures() {
   if (!procedureSearch) return;
   const term = procedureSearch.value.trim().toLowerCase();
   let visible = 0;
+  const matches = [];
+
   procedureEntries.forEach(entry => {
-    const match = !term || ((entry.dataset.search || "") + " " + entry.textContent).toLowerCase().includes(term);
+    const searchable = ((entry.dataset.search || "") + " " + entry.textContent).toLowerCase();
+    const match = !term || searchable.includes(term);
     entry.hidden = !match;
-    if (match) visible++;
-    if (term && match) { const detail = entry.querySelector("details"); if (detail) detail.open = true; }
+    if (match) {
+      visible++;
+      if (term) matches.push(entry);
+    }
   });
+
   procedureSections.forEach(section => {
     const list = section.querySelector(".procedure-list");
     if (list) section.hidden = term.length > 0 && ![...list.querySelectorAll(".procedure-entry")].some(item => !item.hidden);
   });
-  if (procedureCount) procedureCount.textContent = term ? ("Showing " + visible + " matching guides") : "Browse all 88 checklist guides and supplementary topics";
+
+  if (procedureCount) {
+    procedureCount.textContent = term
+      ? (visible + " matching procedure guide" + (visible === 1 ? "" : "s") + " found. Select a result to open it.")
+      : "Browse all 88 checklist guides and supplementary topics";
+  }
+
+  if (procedureSearchResults) {
+    procedureSearchResults.replaceChildren();
+    procedureSearchResults.hidden = !term;
+    if (term && matches.length) {
+      matches.forEach(entry => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "procedure-search-result";
+        const title = entry.querySelector("summary strong")?.textContent?.trim() || "Open procedure guide";
+        const number = entry.querySelector(".procedure-number")?.textContent?.trim() || "";
+        const meta = entry.querySelector("summary small")?.textContent?.trim() || "";
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const detail = document.createElement("small");
+        detail.textContent = [number, meta].filter(Boolean).join(" · ");
+        button.append(heading, detail);
+        button.addEventListener("click", () => {
+          const details = entry.querySelector("details");
+          if (details) details.open = true;
+          entry.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.replaceState(null, "", "#" + entry.id);
+          procedureSearchResults.hidden = true;
+        });
+        procedureSearchResults.append(button);
+      });
+    } else if (term) {
+      const empty = document.createElement("p");
+      empty.className = "procedure-search-empty";
+      empty.textContent = "No matching procedures found. Try another word, such as oxygen, NG tube, wound dressing or IV therapy.";
+      procedureSearchResults.append(empty);
+    }
+  }
 }
+
 procedureSearch?.addEventListener("input", filterProcedures);
-procedureClear?.addEventListener("click", () => { if (procedureSearch) { procedureSearch.value = ""; filterProcedures(); procedureSearch.focus(); } });
+procedureClear?.addEventListener("click", () => {
+  if (procedureSearch) {
+    procedureSearch.value = "";
+    filterProcedures();
+    procedureSearch.focus();
+  }
+});
 document.querySelectorAll(".chapter-card[href^='#']").forEach(card => card.addEventListener("click", event => {
   const target = document.querySelector(card.getAttribute("href"));
-  if (target) { event.preventDefault(); target.scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"",card.getAttribute("href")); }
+  if (target) {
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", card.getAttribute("href"));
+  }
 }));
