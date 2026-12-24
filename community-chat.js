@@ -5,6 +5,8 @@ const form = document.querySelector("#communityMessageForm");
 const messageInput = document.querySelector("#communityMessage");
 const nameInput = document.querySelector("#communityName");
 const sendButton = document.querySelector("#communitySend");
+const attachmentInput = document.querySelector("#communityAttachment");
+const attachmentName = document.querySelector("#communityAttachmentName");
 const statusLine = document.querySelector("#communityStatus");
 const recordButton = document.querySelector("#communityRecord");
 const recordLabel = document.querySelector("#communityRecordLabel");
@@ -18,6 +20,8 @@ if (!list || !form) throw new Error("Community chat elements are missing.");
 
 const VOICE_BUCKET = "community-voice-notes";
 const MAX_AUDIO_BYTES = 15 * 1024 * 1024;
+const FILE_BUCKET = "community-study-files";
+const MAX_PDF_BYTES = 15 * 1024 * 1024;
 let sending = false;
 let mediaRecorder = null;
 let mediaStream = null;
@@ -150,6 +154,14 @@ function renderMessage(message) {
     content.textContent = message.message_text;
     article.append(content);
   }
+  if (message.attachment_path) {
+    const link = document.createElement("a");
+    link.className = "community-attachment-link";
+    link.href = supabase.storage.from(FILE_BUCKET).getPublicUrl(message.attachment_path).data.publicUrl;
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "📄 " + (message.attachment_name || "Open shared PDF");
+    article.append(link);
+  }
   if (message.voice_path) {
     const voice = document.createElement("div");
     voice.className = "community-message-voice";
@@ -185,7 +197,7 @@ function addMessage(message) {
 }
 async function loadMessages() {
   const { data, error } = await supabase.from("community_messages")
-    .select("id, sender_name, message_text, voice_path, created_at")
+    .select("id, sender_name, message_text, voice_path, attachment_path, attachment_name, created_at")
     .order("created_at", { ascending: true }).limit(100);
   if (error) {
     list.replaceChildren();
@@ -203,6 +215,10 @@ async function loadMessages() {
   setStatus("Connected · New messages appear here automatically.");
 }
 
+attachmentInput?.addEventListener("change", () => {
+  const file = attachmentInput.files?.[0];
+  if (attachmentName) attachmentName.textContent = file ? file.name : "PDFs up to 15 MB · Tap to attach study material.";
+});
 recordButton?.addEventListener("click", () => {
   if (mediaRecorder?.state === "recording") stopRecording();
   else startRecording();
@@ -222,7 +238,11 @@ form.addEventListener("submit", async event => {
     return;
   }
   const messageText = messageInput.value.trim();
-  if (!messageText && !recordedVoice) {
+  const pdfFile = attachmentInput?.files?.[0] || null;
+  if (pdfFile && (pdfFile.type !== "application/pdf" || pdfFile.size > MAX_PDF_BYTES)) {
+    setStatus("Choose a PDF no larger than 15 MB.", true); return;
+  }
+  if (!messageText && !recordedVoice && !pdfFile) {
     setStatus("Write a message or record a voice note first.", true);
     return;
   }
@@ -240,14 +260,24 @@ form.addEventListener("submit", async event => {
       });
       if (uploadError) throw uploadError;
     }
+    let attachmentPath = null;
+    if (pdfFile) {
+      attachmentPath = "files/" + crypto.randomUUID() + ".pdf";
+      const { error: pdfError } = await supabase.storage.from(FILE_BUCKET).upload(attachmentPath, pdfFile, { contentType: "application/pdf", upsert: false });
+      if (pdfError) throw pdfError;
+    }
     const { data, error } = await supabase.from("community_messages").insert({
       sender_name: nameInput.value.trim().slice(0, 40) || "SLCMC Student",
       message_text: messageText,
-      voice_path: voicePath
-    }).select("id, sender_name, message_text, voice_path, created_at").single();
+      voice_path: voicePath,
+      attachment_path: attachmentPath,
+      attachment_name: pdfFile?.name || null
+    }).select("id, sender_name, message_text, voice_path, attachment_path, attachment_name, created_at").single();
     if (error) throw error;
     addMessage(data);
     messageInput.value = "";
+    if (attachmentInput) attachmentInput.value = "";
+    if (attachmentName) attachmentName.textContent = "PDFs up to 15 MB · Tap to attach study material.";
     clearVoicePreview();
     recordLabel.textContent = "Record voice";
     setStatus("Message sent to the community.");
