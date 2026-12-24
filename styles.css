@@ -358,3 +358,31 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 .nursing-empty-icon{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 15px;border-radius:16px;background:#e8f5e9;font-size:30px}
 .nursing-empty-panel h2{margin:0 0 9px;color:#173d47;font:800 23px var(--display)}
 .nursing-empty-panel p{max-width:520px;margin:0 auto;color:#66766f;font:13px/1.7 var(--sans)}
+
+
+/* OSCE practice centre */
+.osce-station-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:30px 0 34px}
+.osce-station-card{display:flex;flex-direction:column;align-items:flex-start;min-height:330px;padding:25px;border:1px solid #dce5df;border-radius:12px;background:#fff;box-shadow:0 7px 20px rgba(20,55,58,.045)}
+.osce-station-card .station-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.78);font-size:25px;margin-bottom:20px}
+.station-kicker{font:10px var(--mono);letter-spacing:.12em;color:#687d78;margin:0 0 8px}
+.osce-station-card h3{font:800 22px/1.2 var(--display);letter-spacing:-.03em;color:#173d47;margin:0 0 10px}
+.osce-station-card>p:not(.station-kicker){font:13px/1.7 var(--sans);color:#536b6c;margin:0 0 13px}
+.osce-station-card ul{padding-left:18px;margin:0 0 20px;color:#52696b;font:12px/1.8 var(--sans)}
+.station-focus{margin-top:auto;padding-top:12px;border-top:1px solid rgba(30,65,70,.14);width:100%;font:700 11px var(--sans);color:#315f58}
+.station-communication{background:#eaf2ff;border-color:#d1e0f5}
+.station-assessment{background:#eaf5eb;border-color:#d0e6d1}
+.station-infection{background:#fff2e8;border-color:#f0d9c7}
+.osce-practice-layout{align-items:stretch;margin-top:12px}
+.osce-check-panel{background:#fff;border:1px solid #dfe7e1;border-radius:12px}
+.checklist-intro{font:12px/1.7 var(--sans);color:#687b78;margin:8px 0 16px}
+.osce-check-panel .checklist{display:grid;gap:13px}
+.osce-check-panel .checklist label{display:flex;align-items:flex-start;gap:10px;font:13px/1.55 var(--sans);color:#425b5d}
+.osce-check-panel .checklist input{flex:none;width:17px;height:17px;margin:1px 0 0;accent-color:#527c53}
+.osce-check-panel .progress-track{height:9px;background:#e9eee8;border-radius:20px;overflow:hidden;margin-top:22px}
+.osce-check-panel .progress-track span{display:block;width:0;height:100%;background:#789d43;border-radius:20px;transition:width .2s ease}
+.clinical-tip{border-radius:12px}
+.clinical-tip .eyebrow{margin:18px 0 9px;color:#b9d4c5}
+.clinical-tip .tip-small{padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;color:#c0d2cd}
+@media(max-width:850px){.osce-station-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.osce-station-grid{grid-template-columns:1fr}.osce-station-card{min-height:0;padding:22px}.osce-practice-layout{gap:14px}}
+@media(prefers-reduced-motion:reduce){.osce-check-panel .progress-track span{transition:none}}
