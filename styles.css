@@ -428,3 +428,42 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 .procedure-promo-inner h2 em{font-style:normal;color:#8ba72f}
 .procedure-promo-inner p:not(.eyebrow){max-width:520px;font-size:13px;line-height:1.8;color:var(--muted)}
 @media(max-width:680px){.procedure-entry summary{grid-template-columns:28px 1fr;gap:10px;padding:16px}.procedure-open{grid-column:2}.procedure-body{padding:18px}.procedure-search-line{flex-wrap:wrap}.procedure-search-line input{flex-basis:100%}.procedure-promo-inner{display:block}.procedure-promo-inner .button{margin-top:10px}}
+
+/* Professional clinical procedure library redesign */
+.procedure-library{max-width:1320px;padding-top:34px}
+.procedure-explorer{max-width:1320px;margin:0 auto 48px;padding:32px clamp(18px,4vw,48px) 38px;background:#f3f7f5;border:1px solid #e0e9e4;border-radius:18px}
+.procedure-explorer-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
+.procedure-explorer-heading h2{font:800 clamp(28px,4vw,44px)/1.08 var(--display);letter-spacing:-.045em;color:#173d47;margin:8px 0 10px}
+.procedure-explorer-heading h2 em{font-style:normal;color:#6c8d3a}
+.procedure-explorer-heading p:not(.eyebrow){max-width:650px;color:#5b706d;font:14px/1.7 var(--sans);margin:0}
+.explorer-stat{flex:none;display:grid;gap:2px;min-width:155px;padding:16px 20px;border-radius:12px;background:#fff;border:1px solid #dce7df}
+.explorer-stat strong{font:800 34px var(--display);color:#567b4b}.explorer-stat span{font:700 12px var(--sans);color:#274d4c}.explorer-stat small{font:10px var(--sans);color:#75827d}
+.procedure-explorer .procedure-search-wrap{max-width:none;margin:0 0 32px;padding:18px 20px;background:#fff;border:1px solid #e0e8e2;border-radius:12px}
+.procedure-explorer .procedure-search-wrap>label{font:750 12px var(--sans);color:#24494b}
+.procedure-explorer .procedure-search-line input{min-height:50px;border-radius:8px;background:#f9fbf9}.procedure-explorer .procedure-search-line .button{border-radius:8px}
+.chapter-nav-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}.chapter-nav-heading .eyebrow{margin:0 0 5px}.chapter-nav-heading h3{font:800 23px var(--display);color:#173d47;margin:0}.chapter-nav-heading>span{font:11px var(--sans);color:#75847e}
+.chapter-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.chapter-card{position:relative;isolation:isolate;display:block;min-height:210px;border-radius:12px;overflow:hidden;background:#dbe6df;text-decoration:none;color:#fff;box-shadow:0 5px 15px rgba(18,48,46,.08);transition:transform .2s ease,box-shadow .2s ease}
+.chapter-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(18,48,46,.16)}
+.chapter-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s ease}.chapter-card:hover img{transform:scale(1.04)}
+.chapter-card-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,34,37,.91),rgba(8,34,37,.06) 90%)}
+.chapter-card-content{position:absolute;inset:auto 18px 17px;display:grid;gap:5px}.chapter-card-content small{font:700 9px var(--mono);letter-spacing:.09em;color:#dceab9}.chapter-card-content strong{font:800 21px/1.1 var(--display);letter-spacing:-.025em}.chapter-card-content>span{font:11px/1.45 var(--sans);color:#e0e9e5}
+.chapter-card-extra{grid-column:span 3;min-height:145px}
+.procedure-explorer .procedure-safety{margin:24px 0 0;background:#fff8ed;border:1px solid #f1dfc6;border-left:4px solid #c78c45;border-radius:8px;padding:15px 18px}
+.procedure-explorer .procedure-safety strong{color:#72522f;font:750 13px var(--sans)}.procedure-explorer .procedure-safety p{color:#715e4d;font:11px/1.7 var(--sans)}
+.procedure-directory{max-width:1320px;margin:0 auto 52px;padding:0 clamp(18px,4vw,38px);scroll-margin-top:30px}
+.procedure-directory .section-heading{max-width:720px;margin:0 0 16px}.procedure-directory .section-heading h2{font:800 clamp(25px,3vw,34px)/1.15 var(--display);letter-spacing:-.035em;color:#173d47}.procedure-directory .section-heading p:not(.eyebrow){font:13px/1.7 var(--sans);color:#667873}
+.chapter-feature-image{display:block;margin:0 auto 18px;max-width:1320px;padding:10px;background:#f5f8f6;border:1px solid #e2eae5;border-radius:12px}
+.chapter-feature-image img{display:block;width:100%;height:190px;object-fit:cover;border-radius:8px}.chapter-feature-image figcaption{font:10px var(--sans);color:#73817b;padding:7px 4px 2px}.chapter-feature-image a{color:#52764d}
+.procedure-directory .procedure-list{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.procedure-directory .procedure-entry{border:1px solid #e0e8e2;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(22,53,49,.035)}
+.procedure-directory .procedure-entry summary{grid-template-columns:52px minmax(0,1fr) auto;min-height:78px;padding:15px 17px;gap:12px}
+.procedure-directory .procedure-number{display:grid;place-items:center;min-width:44px;min-height:34px;padding:5px;border-radius:7px;background:#edf4e8;color:#52784b;font:700 10px var(--mono)}
+.procedure-directory .procedure-entry summary strong{font:750 14px/1.35 var(--sans);color:#25484a}.procedure-directory .procedure-entry summary small{font:10px var(--sans);color:#83918b}
+.procedure-directory .procedure-open{font:700 10px var(--sans);white-space:nowrap;padding:7px 9px;border:1px solid #dce7dd;border-radius:20px;color:#55794c;background:#f7faf6}
+.procedure-directory .procedure-body{padding:22px clamp(17px,3vw,32px);background:#fcfdfc}.procedure-directory .procedure-body h3{color:#315a50;font-size:14px}.procedure-directory .procedure-body p,.procedure-directory .procedure-body li{font:12px/1.8 var(--sans);color:#536763}
+.procedure-directory .procedure-entry details[open]{border-top:3px solid #91ad65}.procedure-directory .procedure-entry[hidden]{display:none}
+.procedure-source-note{max-width:1240px;border-radius:12px;padding:22px}.image-credit-note{font-size:10px!important;color:#6c7c75!important}
+@media(max-width:900px){.chapter-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-card-extra{grid-column:span 2}.procedure-directory .procedure-list{grid-template-columns:1fr}.chapter-feature-image img{height:170px}}
+@media(max-width:620px){.procedure-explorer{padding:23px 15px;border-radius:12px}.procedure-explorer-heading{align-items:flex-start;flex-direction:column}.explorer-stat{display:flex;align-items:center;gap:8px;padding:10px 13px}.explorer-stat strong{font-size:24px}.explorer-stat small{margin-left:auto}.chapter-nav-heading{align-items:flex-start;flex-direction:column}.chapter-card-grid{grid-template-columns:1fr}.chapter-card{min-height:190px}.chapter-card-extra{grid-column:auto;min-height:190px}.procedure-directory{padding:0 15px}.procedure-directory .procedure-entry summary{grid-template-columns:44px minmax(0,1fr);padding:13px;gap:9px}.procedure-directory .procedure-open{grid-column:2;justify-self:start}.chapter-feature-image img{height:150px}}
+@media(prefers-reduced-motion:reduce){.chapter-card,.chapter-card img{transition:none}.chapter-card:hover{transform:none}.chapter-card:hover img{transform:none}}
