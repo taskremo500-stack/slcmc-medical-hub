@@ -249,3 +249,33 @@ main .home-services a.home-service-card .service-link{border-top-color:rgba(30,6
 main .home-services a.home-service-card:before{background:rgba(255,255,255,.48)!important}
 main .home-services a.home-service-card:hover{transform:translateY(-6px)!important;box-shadow:0 16px 30px rgba(22,54,55,.13)!important}
 @media(prefers-reduced-motion:reduce){main .home-services a.home-service-card:hover{transform:none!important}}
+
+
+/* Modern university-style welcome banner refinement */
+.home-hero{min-height:650px;padding-top:82px;padding-bottom:74px;background:radial-gradient(ellipse at 78% 45%,rgba(113,160,151,.28),transparent 34%),linear-gradient(125deg,#0c3442 0%,#124653 58%,#1b5960 100%)}
+.home-hero:after{content:"";position:absolute;right:-140px;bottom:-260px;width:520px;height:520px;border:1px solid rgba(216,243,106,.18);border-radius:50%;z-index:-1}
+.home-hero .hero-copy{max-width:650px}
+.home-hero .eyebrow{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(255,255,255,.06);font-size:9px;letter-spacing:.13em}
+.home-hero h1{font-size:clamp(50px,6vw,78px);line-height:1.02;letter-spacing:-.065em}
+.home-hero .hero-intro{max-width:490px;color:#d0dfdc;font-size:15px;line-height:1.9}
+.home-hero .button-light{border-radius:6px;box-shadow:0 8px 22px rgba(216,243,106,.14)}
+.home-hero .text-link{color:#f1f6f1}
+.home-hero-art{min-height:450px}
+.home-hero-art .orbit-one{width:390px;height:390px;border-color:rgba(255,255,255,.22);animation:hero-orbit 28s linear infinite}
+.home-hero-art .orbit-two{width:300px;height:300px;border-color:rgba(216,243,106,.42);animation:hero-orbit 22s linear infinite reverse}
+.home-hero-art .hero-logo-wrap{width:min(330px,78%);border-radius:28px;border:7px solid rgba(231,242,218,.95);box-shadow:0 28px 75px rgba(0,15,22,.42);transform:rotate(-2deg);animation:hero-logo-hover 5s ease-in-out infinite}
+.hero-float-tag{position:absolute;z-index:4;display:flex;align-items:center;gap:11px;padding:12px 16px;background:rgba(255,255,255,.96);color:#173d47;border:1px solid rgba(255,255,255,.65);border-radius:9px;box-shadow:0 13px 32px rgba(0,20,28,.2);animation:hero-tag-float 4.5s ease-in-out infinite}
+.hero-float-tag>span:first-child{width:34px;height:34px;display:grid;place-items:center;background:#edf4d8;border-radius:8px;font-size:19px}
+.hero-float-tag b,.hero-float-tag small{display:block;white-space:nowrap}
+.hero-float-tag b{font:700 10px var(--display)}
+.hero-float-tag small{font:9px var(--sans);color:#718184;margin-top:3px}
+.hero-tag-one{left:-10px;top:72px}
+.hero-tag-two{right:-10px;bottom:66px;animation-delay:1.2s}
+.hero-caption{bottom:2px;color:#c5d8cf}
+.hero-side-note{color:#c2d4cf}
+@keyframes hero-orbit{to{transform:rotate(360deg)}}
+@keyframes hero-logo-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes hero-tag-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:900px){.home-hero{min-height:590px}.hero-tag-one{left:-4px}.hero-tag-two{right:-4px}}
+@media(max-width:680px){.home-hero{padding-top:58px;padding-bottom:35px}.home-hero .eyebrow{font-size:8px;letter-spacing:.08em}.home-hero h1{font-size:clamp(44px,12vw,60px)}.home-hero .hero-intro{font-size:13px}.home-hero-art{min-height:315px;height:315px;margin-top:22px}.home-hero-art .orbit-one{width:285px;height:285px}.home-hero-art .orbit-two{width:220px;height:220px}.home-hero-art .hero-logo-wrap{width:235px;padding:17px}.hero-float-tag{padding:8px 10px;gap:7px}.hero-float-tag>span:first-child{width:28px;height:28px;font-size:16px}.hero-float-tag b{font-size:8px}.hero-float-tag small{font-size:8px}.hero-tag-one{left:-5px;top:18px}.hero-tag-two{right:-5px;bottom:20px}.hero-side-note{display:none}}
+@media(prefers-reduced-motion:reduce){.home-hero-art .orbit-one,.home-hero-art .orbit-two,.home-hero-art .hero-logo-wrap,.hero-float-tag{animation:none!important}}
