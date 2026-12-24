@@ -525,3 +525,9 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 @media(max-width:900px){.market-hero,.marketplace-section,.market-post-section{padding-left:7%;padding-right:7%}.market-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-hero-note{flex-basis:210px}}
 @media(max-width:680px){.market-hero{display:block;padding-top:55px;padding-bottom:45px}.market-hero-note{margin-top:28px;max-width:360px}.marketplace-section,.market-post-section{padding-top:55px;padding-bottom:55px}.market-heading{align-items:flex-start;flex-direction:column}.market-controls{grid-template-columns:1fr}.market-filter-label{margin-bottom:-6px}.market-listing-grid{grid-template-columns:1fr 1fr}.market-item-visual{height:125px}.market-post-section{grid-template-columns:1fr;gap:25px}.market-guidelines{padding:18px 7%}}
 @media(max-width:420px){.market-listing-grid{grid-template-columns:1fr}.market-item-visual{height:145px}.market-form-row{grid-template-columns:1fr}}
+
+/* Marketplace WhatsApp submission photo preview */
+.market-photo-preview{display:block;width:100%;max-width:260px;max-height:220px;object-fit:contain;object-position:left center;border:1px solid var(--line);background:#f7f8f5;padding:6px;margin:5px 0 8px}
+.market-photo-preview[hidden]{display:none}
+.market-post-form input[type="file"]{padding:10px;background:#fff}
+.market-form-status{line-height:1.7}
