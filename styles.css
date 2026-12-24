@@ -539,3 +539,23 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 .market-live-photo{display:block;width:100%;height:170px;object-fit:cover;background:#edf1ec}
 .market-live-contact{display:inline-block;margin-top:10px;color:#315e50;font-size:11px;font-weight:700;text-decoration:none}
 .market-live-contact:hover{text-decoration:underline}
+
+
+/* Marketplace published-item experience */
+.market-listing-grid{align-items:stretch;gap:20px}
+.market-live-card{display:flex;flex-direction:column;border-radius:12px;border-color:#e0e7df;box-shadow:0 5px 18px rgba(16,47,56,.045)}
+.market-live-card:hover{box-shadow:0 14px 30px rgba(16,47,56,.11)}
+.market-live-image-wrap{height:220px;overflow:hidden;background:#edf1ec}
+.market-live-photo{height:100%;object-fit:cover;transition:transform .3s ease}
+.market-live-card:hover .market-live-photo{transform:scale(1.035)}
+.market-live-card .market-item-content{display:flex;flex:1;flex-direction:column;padding:20px}
+.market-live-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.market-live-category{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#72827b}
+.market-live-card .market-item-content h3{font-size:18px;min-height:48px}
+.market-live-card .market-item-content p{min-height:48px}
+.market-live-card .market-item-bottom{margin-top:auto;padding-top:15px}
+.market-live-card .market-item-bottom strong{font-size:18px;color:#315e43}
+.market-live-contact{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px 14px;border-radius:7px;background:#e8f4e9;color:#176b3a;font-size:12px;font-weight:800;text-decoration:none}
+.market-live-contact:hover{background:#d8ebdc;text-decoration:none}
+.market-no-results{border:1px dashed #cbd8ce;border-radius:12px;background:#fff;padding:28px;color:#66766d}
+@media(max-width:680px){.market-live-image-wrap{height:170px}.market-live-card .market-item-content{padding:14px}.market-live-card .market-item-content h3{font-size:15px}}
