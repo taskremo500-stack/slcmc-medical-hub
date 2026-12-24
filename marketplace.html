@@ -16,7 +16,7 @@
 </header>
 <main id="main">
 <section class="market-hero">
-<div><p class="eyebrow">03 / STUDENT EXCHANGE</p><h1>Student <em>Marketplace.</em></h1><p>Buy, sell and pass useful student essentials forward — from textbooks and lab coats to clinical learning tools.</p><a class="button button-light" href="#marketBrowse">Browse items <span aria-hidden="true">↓</span></a></div>
+<div><p class="eyebrow">03 / STUDENT EXCHANGE</p><h1>Student <em>Marketplace.</em></h1><p>Browse student essentials. To sell an item, send its details to the site administrator for review.</p><a class="button button-light" href="#marketBrowse">Browse items <span aria-hidden="true">↓</span></a></div>
 <div class="market-hero-note"><span aria-hidden="true">✳</span><strong>Made for SLCMC students</strong><small>A simple place to find what you need and give useful items a second life.</small></div>
 </section>
 <section class="marketplace-section" id="marketBrowse">
@@ -37,14 +37,15 @@
 <p class="market-no-results" id="marketNoResults" hidden>No listings match your search. Try another word or category.</p>
 </section>
 <section class="market-post-section" id="marketPost">
-<div class="market-post-copy"><p class="eyebrow">HAVE SOMETHING TO SELL?</p><h2>Give it a <em>new home.</em></h2><p>Post a clear description and fair price so another student can find what they need.</p><p class="market-demo-note">This is currently a preview: listings you add are saved only in this browser and are not visible to other students yet.</p></div>
+<div class="market-post-copy"><p class="eyebrow">HAVE SOMETHING TO SELL?</p><h2>Give it a <em>new home.</em></h2><p>Send your item details and a photo to the administrator on WhatsApp. Only the administrator can approve and publish marketplace listings.</p><p class="market-demo-note">Your submission will not appear on the website automatically. The administrator reviews every item and publishes approved listings.</p></div>
 <form class="market-post-form" id="marketForm">
-<div class="market-form-heading"><h3>Post an item</h3><button type="button" class="market-form-close" id="hideListingForm" aria-label="Close form">×</button></div>
+<div class="market-form-heading"><h3>Submit an item for review</h3><button type="button" class="market-form-close" id="hideListingForm" aria-label="Close form">×</button></div>
 <label for="itemName">Item name</label><input id="itemName" required maxlength="70" placeholder="e.g. Anatomy textbook">
 <div class="market-form-row"><div><label for="itemPrice">Price (KSh)</label><input id="itemPrice" type="number" min="0" step="1" required placeholder="e.g. 1200"></div><div><label for="itemCondition">Condition</label><select id="itemCondition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></div></div>
 <label for="itemCategory">Category</label><select id="itemCategory"><option value="books">Books & notes</option><option value="uniforms">Uniforms</option><option value="equipment">Clinical equipment</option><option value="electronics">Electronics</option><option value="other">Other</option></select>
 <label for="itemDescription">Short description</label><textarea id="itemDescription" rows="3" maxlength="220" placeholder="Describe the item and its condition"></textarea>
-<button class="button button-dark" type="submit">Add my listing →</button><p class="tool-note">Please do not include personal phone numbers, home addresses or private student information.</p><p class="market-form-status" id="marketFormStatus" aria-live="polite"></p>
+<label for="itemPhoto">Item photo (required)</label><input id="itemPhoto" type="file" accept="image/*" required><img id="itemPhotoPreview" class="market-photo-preview" alt="Selected item photo preview" hidden>
+<button class="button button-dark" type="submit">Send submission on WhatsApp →</button><p class="tool-note">WhatsApp will open with the item details. Please attach the selected photo in the WhatsApp chat before sending. Your item will not be published automatically.</p><p class="market-form-status" id="marketFormStatus" aria-live="polite"></p>
 </form>
 </section>
 <section class="market-guidelines"><p><strong>Trade safely.</strong> Check an item's condition, agree on details before meeting, and choose a safe public place. SLCMC Medical Hub does not process payments or guarantee transactions.</p></section>
