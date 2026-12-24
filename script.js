@@ -125,3 +125,18 @@ postForm?.addEventListener("submit", event => {
   postList.prepend(card);
   postForm.reset();
 });
+
+
+// Highlight the page currently being viewed in the shared navigation.
+const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+document.querySelectorAll("#mainNav a[href]").forEach(link => {
+  const targetPage = link.getAttribute("href").split("#")[0].toLowerCase();
+  const isCurrent = targetPage === currentPage;
+  if (isCurrent) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  } else {
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+  }
+});
