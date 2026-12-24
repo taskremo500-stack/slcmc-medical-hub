@@ -95,7 +95,7 @@ function updateOsceProgress() {
 }
 checklist?.addEventListener("change", updateOsceProgress);
 
-// Marketplace preview: student listings are stored in this browser only.
+// Marketplace: students submit items to the administrator; only the administrator publishes listings.
 const marketForm = document.querySelector("#marketForm");
 const marketGrid = document.querySelector("#marketListingGrid");
 const marketSearch = document.querySelector("#marketSearch");
@@ -106,53 +106,10 @@ const marketFormStatus = document.querySelector("#marketFormStatus");
 const marketFormPanel = document.querySelector("#marketForm");
 const marketShowForm = document.querySelector("#showListingForm");
 const marketHideForm = document.querySelector("#hideListingForm");
-const marketStorageKey = "slcmc-marketplace-listings-v1";
-let savedMarketListings = [];
-try {
-  savedMarketListings = JSON.parse(localStorage.getItem(marketStorageKey) || "[]");
-  if (!Array.isArray(savedMarketListings)) savedMarketListings = [];
-} catch (_) { savedMarketListings = []; }
+const marketPhoto = document.querySelector("#itemPhoto");
+const marketPhotoPreview = document.querySelector("#itemPhotoPreview");
+const marketWhatsAppNumber = "254181780796";
 
-function marketCategoryName(value) {
-  return ({books:"BOOKS & NOTES",uniforms:"UNIFORMS",equipment:"CLINICAL EQUIPMENT",electronics:"ELECTRONICS",other:"OTHER"})[value] || "OTHER";
-}
-function renderSavedMarketListings() {
-  if (!marketGrid) return;
-  marketGrid.querySelectorAll("[data-user-listing]").forEach(card => card.remove());
-  savedMarketListings.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "market-item-card";
-    card.dataset.userListing = "true";
-    card.dataset.category = item.category;
-    card.dataset.search = (item.name + " " + item.description + " " + item.category).toLowerCase();
-    const visual = document.createElement("div");
-    visual.className = "market-item-visual";
-    const symbol = document.createElement("span");
-    symbol.textContent = ({books:"📚",uniforms:"🥼",equipment:"🩺",electronics:"💻",other:"＋"})[item.category] || "＋";
-    const category = document.createElement("small");
-    category.textContent = marketCategoryName(item.category);
-    visual.append(symbol, category);
-    const body = document.createElement("div");
-    body.className = "market-item-content";
-    const condition = document.createElement("span");
-    condition.className = "market-item-condition";
-    condition.textContent = item.condition;
-    const title = document.createElement("h3");
-    title.textContent = item.name;
-    const description = document.createElement("p");
-    description.textContent = item.description || "Student listing";
-    const bottom = document.createElement("div");
-    bottom.className = "market-item-bottom";
-    const price = document.createElement("strong");
-    price.textContent = "KSh " + Number(item.price).toLocaleString("en-KE");
-    const note = document.createElement("span");
-    note.textContent = "Saved on this device";
-    bottom.append(price, note);
-    body.append(condition, title, description, bottom);
-    card.append(visual, body);
-    marketGrid.append(card);
-  });
-}
 function filterMarketListings() {
   if (!marketGrid) return;
   const term = (marketSearch?.value || "").trim().toLowerCase();
@@ -164,7 +121,7 @@ function filterMarketListings() {
     card.hidden = !match;
     if (match) shown++;
   });
-  if (marketCount) marketCount.textContent = "Showing " + shown + " listing" + (shown === 1 ? "" : "s");
+  if (marketCount) marketCount.textContent = "Showing " + shown + " sample listing" + (shown === 1 ? "" : "s");
   if (marketEmpty) marketEmpty.hidden = shown !== 0;
   document.querySelectorAll("[data-market-category]").forEach(button => {
     const active = button.dataset.marketCategory === category;
@@ -184,6 +141,22 @@ marketShowForm?.addEventListener("click", () => {
   document.querySelector("#itemName")?.focus({preventScroll:true});
 });
 marketHideForm?.addEventListener("click", () => marketFormPanel?.classList.add("market-form-collapsed"));
+marketPhoto?.addEventListener("change", () => {
+  const file = marketPhoto.files?.[0];
+  if (!file) {
+    if (marketPhotoPreview) { marketPhotoPreview.hidden = true; marketPhotoPreview.removeAttribute("src"); }
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    marketPhoto.value = "";
+    if (marketFormStatus) marketFormStatus.textContent = "Please choose an image file.";
+    return;
+  }
+  if (marketPhotoPreview) {
+    marketPhotoPreview.src = URL.createObjectURL(file);
+    marketPhotoPreview.hidden = false;
+  }
+});
 marketForm?.addEventListener("submit", event => {
   event.preventDefault();
   const name = document.querySelector("#itemName")?.value.trim();
@@ -191,21 +164,25 @@ marketForm?.addEventListener("submit", event => {
   const condition = document.querySelector("#itemCondition")?.value;
   const category = document.querySelector("#itemCategory")?.value;
   const description = document.querySelector("#itemDescription")?.value.trim();
-  if (!name || !Number.isFinite(price) || price < 0) return;
-  savedMarketListings.unshift({name,price,condition,category,description});
-  try {
-    localStorage.setItem(marketStorageKey, JSON.stringify(savedMarketListings));
-    if (marketFormStatus) marketFormStatus.textContent = "Your listing has been saved on this device.";
-  } catch (_) {
-    savedMarketListings.shift();
-    if (marketFormStatus) marketFormStatus.textContent = "This browser could not save the listing. Please check your browser storage settings.";
+  const photo = marketPhoto?.files?.[0];
+  if (!name || !Number.isFinite(price) || price < 0 || !photo) {
+    if (marketFormStatus) marketFormStatus.textContent = "Please complete the form and choose an item photo.";
     return;
   }
-  marketForm.reset();
-  renderSavedMarketListings();
-  filterMarketListings();
+  const message = [
+    "SLCMC MEDICAL HUB — MARKETPLACE ITEM SUBMISSION",
+    "Item: " + name,
+    "Price: KSh " + price.toLocaleString("en-KE"),
+    "Condition: " + condition,
+    "Category: " + category,
+    "Description: " + (description || "Not provided"),
+    "",
+    "I will attach the item photo in this WhatsApp chat. Please review this submission for approval."
+  ].join("\n");
+  const url = "https://wa.me/" + marketWhatsAppNumber + "?text=" + encodeURIComponent(message);
+  if (marketFormStatus) marketFormStatus.textContent = "WhatsApp is opening. Attach the selected photo in the chat, then press Send. Your item is not published until approved by the administrator.";
+  window.open(url, "_blank", "noopener,noreferrer");
 });
-renderSavedMarketListings();
 filterMarketListings();
 
 // Community preview: posts are visible only until this page is refreshed.
