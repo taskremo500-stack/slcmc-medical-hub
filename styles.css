@@ -469,3 +469,50 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 @media(prefers-reduced-motion:reduce){.chapter-card,.chapter-card img{transition:none}.chapter-card:hover{transform:none}.chapter-card:hover img{transform:none}}
 
 .chapter-feature-image.dual-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chapter-feature-image.dual-visual img{height:190px;width:100%;object-fit:cover}.chapter-feature-image.dual-visual figcaption{grid-column:1/-1}@media(max-width:620px){.chapter-feature-image.dual-visual img{height:135px}}
+
+
+/* Clickable results for the existing clinical procedure search. */
+.procedure-search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.procedure-search-results[hidden] {
+  display: none;
+}
+.procedure-search-result {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 13px 16px;
+  border: 1px solid var(--line, #d8e2e5);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink, #173943);
+  text-align: left;
+  cursor: pointer;
+}
+.procedure-search-result:hover,
+.procedure-search-result:focus-visible {
+  border-color: var(--teal, #247487);
+  background: #f1f8f9;
+}
+.procedure-search-result strong {
+  font-size: 0.98rem;
+}
+.procedure-search-result small,
+.procedure-search-empty {
+  color: #587078;
+  font-size: 0.84rem;
+}
+.procedure-search-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f4f7f8;
+}
+.procedure-entry {
+  scroll-margin-top: 96px;
+}
