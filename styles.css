@@ -232,3 +232,20 @@ main .home-services .home-service-card .service-sticker{position:absolute!import
 main .home-services .home-service-card .service-link{display:flex!important;align-items:center!important;gap:12px!important;margin-top:auto!important;padding-top:14px!important;width:100%!important;border-top:1px solid #e8ede8!important;font-size:11px!important;font-weight:700!important}
 @media(max-width:900px){main .home-services .home-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){main .home-services .home-services-grid{grid-template-columns:1fr!important}main .home-services a.home-service-card{min-height:230px!important;padding:23px!important}}
+
+
+/* Distinct soft colour themes for each homepage service card */
+main .home-services a.home-service-card:nth-child(1){background:#e7f2ff!important;border-color:#c8def7!important;--card-accent:#326b9d}
+main .home-services a.home-service-card:nth-child(2){background:#e8f5e9!important;border-color:#c9e5ce!important;--card-accent:#39784b}
+main .home-services a.home-service-card:nth-child(3){background:#fff0e5!important;border-color:#f4d5bd!important;--card-accent:#a65d2b}
+main .home-services a.home-service-card:nth-child(4){background:#f0eaff!important;border-color:#d9cef5!important;--card-accent:#7255a5}
+main .home-services a.home-service-card:nth-child(5){background:#fff7d9!important;border-color:#f0e3a9!important;--card-accent:#927018}
+main .home-services a.home-service-card:nth-child(6){background:#e1f5f3!important;border-color:#bfe5df!important;--card-accent:#287b76}
+main .home-services a.home-service-card .service-icon{background:rgba(255,255,255,.78)!important;box-shadow:0 3px 10px rgba(25,55,60,.06)}
+main .home-services a.home-service-card .service-kicker{color:#52696b!important}
+main .home-services a.home-service-card h3{color:#173d47!important}
+main .home-services a.home-service-card p{color:#52696b!important}
+main .home-services a.home-service-card .service-link{border-top-color:rgba(30,65,70,.14)!important;color:var(--card-accent)!important}
+main .home-services a.home-service-card:before{background:rgba(255,255,255,.48)!important}
+main .home-services a.home-service-card:hover{transform:translateY(-6px)!important;box-shadow:0 16px 30px rgba(22,54,55,.13)!important}
+@media(prefers-reduced-motion:reduce){main .home-services a.home-service-card:hover{transform:none!important}}
