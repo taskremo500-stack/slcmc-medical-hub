@@ -218,3 +218,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #9ab83d;outline-offset:4p
 @keyframes sticker-pop{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.25) rotate(12deg)}70%{transform:scale(.94) rotate(-8deg)}}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){.service-icon,.service-sticker{animation:none!important}.home-service-card:before{transition:none}}
+
+
+/* Final explicit layout override for the six homepage feature cards */
+main .home-services.home-services{display:block!important;grid-template-columns:none!important;gap:0!important;background:#f5f7f4!important}
+main .home-services .home-services-heading{display:block!important;position:static!important;width:auto!important;max-width:680px!important;margin:0 auto 38px!important;text-align:center!important}
+main .home-services .home-services-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;width:100%!important;max-width:1180px!important;margin:0 auto!important}
+main .home-services a.home-service-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;position:relative!important;min-height:270px!important;padding:26px 25px 23px!important;background:#fff!important;border:1px solid #e1e8e3!important;border-radius:12px!important;box-shadow:0 5px 18px rgba(22,54,55,.06)!important;overflow:hidden!important;text-decoration:none!important}
+main .home-services .home-service-card h3{font:750 22px/1.2 var(--display)!important;color:#173d47!important;margin:9px 0 10px!important}
+main .home-services .home-service-card p{font:12px/1.75 var(--sans)!important;color:#718184!important;margin:0 0 22px!important}
+main .home-services .home-service-card .service-icon{width:43px!important;height:43px!important;display:grid!important;place-items:center!important;border-radius:10px!important;font-size:25px!important;margin-bottom:22px!important}
+main .home-services .home-service-card .service-sticker{position:absolute!important;right:23px!important;top:22px!important;font-size:25px!important}
+main .home-services .home-service-card .service-link{display:flex!important;align-items:center!important;gap:12px!important;margin-top:auto!important;padding-top:14px!important;width:100%!important;border-top:1px solid #e8ede8!important;font-size:11px!important;font-weight:700!important}
+@media(max-width:900px){main .home-services .home-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){main .home-services .home-services-grid{grid-template-columns:1fr!important}main .home-services a.home-service-card{min-height:230px!important;padding:23px!important}}
