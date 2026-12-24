@@ -47,6 +47,24 @@
 <div class="admin-file-heading"><h3>Files in selected course</h3></div>
 <div id="adminFileList" class="admin-file-list"><p class="admin-empty">Loading files…</p></div>
 </section>
+<section id="marketAdminPanel" class="tool-panel admin-panel" hidden>
+<h2>Publish a marketplace item</h2>
+<p class="form-note">Add the item details and photo. When you publish, it will appear on the public Marketplace page.</p>
+<form id="marketAdminForm" class="mini-form">
+<label for="marketAdminName">Item name</label><input id="marketAdminName" maxlength="90" required placeholder="e.g. Anatomy textbook">
+<label for="marketAdminPrice">Price (KSh)</label><input id="marketAdminPrice" type="number" min="0" step="1" required placeholder="e.g. 1200">
+<label for="marketAdminCategory">Category</label><select id="marketAdminCategory"><option value="books">Books & notes</option><option value="uniforms">Uniforms</option><option value="equipment">Clinical equipment</option><option value="electronics">Electronics</option><option value="other">Other</option></select>
+<label for="marketAdminCondition">Condition</label><select id="marketAdminCondition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select>
+<label for="marketAdminDescription">Description</label><textarea id="marketAdminDescription" rows="3" maxlength="300" placeholder="Short details about the item"></textarea>
+<label for="marketAdminContact">Seller contact (optional)</label><input id="marketAdminContact" maxlength="40" placeholder="Phone or WhatsApp contact">
+<label for="marketAdminPhoto">Item photo (JPG, PNG or WebP; max 5 MB)</label><input id="marketAdminPhoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+<img id="marketAdminPhotoPreview" class="market-photo-preview" alt="Marketplace item preview" hidden>
+<button class="button button-dark" type="submit">Publish to Marketplace →</button>
+<p id="marketAdminStatus" class="form-note" role="status" aria-live="polite"></p>
+</form>
+<div class="admin-file-heading"><h3>Published marketplace items</h3></div>
+<div id="marketAdminList" class="admin-file-list"><p class="admin-empty">Loading items…</p></div>
+</section>
 </section>
 </main>
 <footer class="site-footer"><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="https://i.postimg.cc/dVYdDH2/Screenshot-2026-12-22-171730.png" alt=""><span><strong>SLCMC</strong><small>MEDICAL HUB</small></span></a><p>Student-powered. Learning-focused. Growing together.</p><span>© <span id="year"></span> SLCMC Medical Hub</span></footer>
