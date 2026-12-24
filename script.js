@@ -157,32 +157,7 @@ marketPhoto?.addEventListener("change", () => {
     marketPhotoPreview.hidden = false;
   }
 });
-marketForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const name = document.querySelector("#itemName")?.value.trim();
-  const price = Number(document.querySelector("#itemPrice")?.value);
-  const condition = document.querySelector("#itemCondition")?.value;
-  const category = document.querySelector("#itemCategory")?.value;
-  const description = document.querySelector("#itemDescription")?.value.trim();
-  const photo = marketPhoto?.files?.[0];
-  if (!name || !Number.isFinite(price) || price < 0 || !photo) {
-    if (marketFormStatus) marketFormStatus.textContent = "Please complete the form and choose an item photo.";
-    return;
-  }
-  const message = [
-    "SLCMC MEDICAL HUB — MARKETPLACE ITEM SUBMISSION",
-    "Item: " + name,
-    "Price: KSh " + price.toLocaleString("en-KE"),
-    "Condition: " + condition,
-    "Category: " + category,
-    "Description: " + (description || "Not provided"),
-    "",
-    "I will attach the item photo in this WhatsApp chat. Please review this submission for approval."
-  ].join("\n");
-  const url = "https://wa.me/" + marketWhatsAppNumber + "?text=" + encodeURIComponent(message);
-  if (marketFormStatus) marketFormStatus.textContent = "WhatsApp is opening. Attach the selected photo in the chat, then press Send. Your item is not published until approved by the administrator.";
-  window.location.href = url;
-});
+// Marketplace submission with photo upload is handled by marketplace-submit.js.
 filterMarketListings();
 
 // Community preview: posts are visible only until this page is refreshed.
