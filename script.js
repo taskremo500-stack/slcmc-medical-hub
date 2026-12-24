@@ -45,18 +45,23 @@ if (form) {
 const resourceSearch = document.querySelector("#resourceSearch");
 const resourceCourse = document.querySelector("#resourceCourse");
 const resourceType = document.querySelector("#resourceType");
+const resourceTopic = document.querySelector("#resourceTopic");
+const resourceReset = document.querySelector("#resourceReset");
+const resourceEmpty = document.querySelector("#resourceEmpty");
 const resourceCards = [...document.querySelectorAll(".resource-card[data-title]")];
 const resourceCount = document.querySelector("#resourceCount");
 function filterResources() {
   const term = (resourceSearch?.value || "").trim().toLowerCase();
   const course = resourceCourse?.value || "all";
   const type = resourceType?.value || "all";
+  const topic = resourceTopic?.value || "all";
   let visible = 0;
   resourceCards.forEach(card => {
     const matchesTerm = card.dataset.title.toLowerCase().includes(term);
     const matchesCourse = course === "all" || card.dataset.course === course;
     const matchesType = type === "all" || card.dataset.type === type;
-    const match = matchesTerm && matchesCourse && matchesType;
+    const matchesTopic = topic === "all" || card.dataset.topic === topic;
+    const match = matchesTerm && matchesCourse && matchesType && matchesTopic;
     card.hidden = !match;
     if (match) visible++;
   });
@@ -65,6 +70,14 @@ function filterResources() {
 resourceSearch?.addEventListener("input", filterResources);
 resourceCourse?.addEventListener("change", filterResources);
 resourceType?.addEventListener("change", filterResources);
+resourceTopic?.addEventListener("change", filterResources);
+resourceReset?.addEventListener("click", () => {
+  if (resourceSearch) resourceSearch.value = "";
+  if (resourceCourse) resourceCourse.value = "all";
+  if (resourceType) resourceType.value = "all";
+  if (resourceTopic) resourceTopic.value = "all";
+  filterResources();
+});
 
 // OSCE checklist progress.
 const checklist = document.querySelector("#osceChecklist");
