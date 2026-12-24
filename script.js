@@ -89,6 +89,8 @@ function updateOsceProgress() {
   const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
   const completed = boxes.filter(box => box.checked).length;
   if (osceProgress) osceProgress.style.width = (completed / boxes.length * 100) + "%";
+  const progressTrack = osceProgress?.parentElement;
+  if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(completed));
   if (osceCount) osceCount.textContent = completed + " of " + boxes.length + " steps completed";
 }
 checklist?.addEventListener("change", updateOsceProgress);
