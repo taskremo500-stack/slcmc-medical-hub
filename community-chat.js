@@ -293,6 +293,14 @@ form.addEventListener("submit", async event => {
 
 supabase.channel("slcmc-community-messages")
   .on("postgres_changes", { event: "INSERT", schema: "public", table: "community_messages" }, payload => addMessage(payload.new))
+  .on("postgres_changes", { event: "DELETE", schema: "public", table: "community_messages" }, payload => {
+    const removed = list.querySelector('[data-message-id="' + payload.old.id + '"]');
+    removed?.remove();
+    if (!list.children.length) {
+      const empty = document.createElement("p"); empty.className = "community-empty";
+      empty.textContent = "No messages yet. Say hello and start the conversation."; list.append(empty);
+    }
+  })
   .subscribe(status => {
     if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setStatus("Live updates are unavailable. Refresh to reconnect.", true);
   });
