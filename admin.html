@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Administrator-only Nursing PDF upload area for SLCMC Medical Hub.">
+<meta name="theme-color" content="#103b4a">
+<title>Administrator | SLCMC Medical Hub</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="supabase.css">
+<script src="script.js" defer></script>
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="https://i.postimg.cc/dVbYdDH2/Screenshot-2026-12-22-171730.png" alt="Sister Leonella Consolata Medical College logo"><span><strong>SLCMC</strong><small>MEDICAL HUB</small></span></a><a class="header-cta" href="nursing.html">Back to Nursing library ↗</a></header>
+<main id="main">
+<section class="page-hero"><p class="eyebrow">RESTRICTED AREA</p><h1>Administrator <em>uploads</em></h1><p>Sign in with the administrator account to add or remove Nursing PDF learning materials.</p></section>
+<section class="workspace-section admin-workspace">
+<div class="admin-security-note"><strong>Administrator access only</strong><span>Students can read and download shared PDFs. Uploading and deleting are restricted by Supabase security policies.</span></div>
+<p id="adminStatus" class="admin-status" role="status" aria-live="polite">Please sign in to continue.</p>
+<section id="adminLoginPanel" class="tool-panel admin-panel">
+<h2>Administrator sign in</h2>
+<form id="adminLoginForm" class="mini-form">
+<label for="adminEmail">Email address</label><input id="adminEmail" type="email" autocomplete="username" required>
+<label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+<button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button>
+</form>
+</section>
+<section id="adminUploadPanel" class="tool-panel admin-panel" hidden>
+<div class="admin-panel-heading"><h2>Upload a Nursing PDF</h2><button id="adminLogout" class="admin-secondary-button" type="button">Sign out</button></div>
+<form id="adminUploadForm" class="mini-form">
+<label for="adminBlock">Choose Nursing block</label>
+<select id="adminBlock"><option value="0">Block 0</option><option value="1">Block 1</option><option value="2">Block 2</option><option value="3">Block 3</option><option value="4">Block 4</option><option value="5">Block 5</option></select>
+<label for="pdfFile">Choose PDF file (maximum 50 MB)</label>
+<input id="pdfFile" type="file" accept="application/pdf,.pdf" required>
+<button class="button button-dark" type="submit">Upload PDF <span aria-hidden="true">↑</span></button>
+<p class="form-note">Only PDF files are accepted. Choose the correct block before uploading.</p>
+</form>
+<div class="admin-file-heading"><h3>Files in selected block</h3></div>
+<div id="adminFileList" class="admin-file-list"><p class="admin-empty">Loading files…</p></div>
+</section>
+</section>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="https://i.postimg.cc/dVbYdDH2/Screenshot-2026-12-22-171730.png" alt=""><span><strong>SLCMC</strong><small>MEDICAL HUB</small></span></a><p>Student-powered. Learning-focused. Growing together.</p><span>© <span id="year"></span> SLCMC Medical Hub</span></footer>
+</body></html>
