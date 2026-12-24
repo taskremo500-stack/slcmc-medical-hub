@@ -157,25 +157,31 @@ document.querySelectorAll("#mainNav a[href]").forEach(link => {
   }
 });
 
-/* Search the clinical procedures library by title, topic or guide text. */
+/* Search the clinical procedures library and keep chapter sections tidy. */
 const procedureSearch = document.querySelector("#procedureSearch");
 const procedureClear = document.querySelector("#procedureClear");
-const procedureEntries = [...document.querySelectorAll(".procedure-entry")];
+const procedureEntries = [...document.querySelectorAll(".procedure-directory .procedure-entry")];
+const procedureSections = [...document.querySelectorAll(".procedure-directory[id]")];
 const procedureCount = document.querySelector("#procedureCount");
-const procedureNoResults = document.querySelector("#procedureNoResults");
 function filterProcedures() {
   if (!procedureSearch) return;
   const term = procedureSearch.value.trim().toLowerCase();
   let visible = 0;
   procedureEntries.forEach(entry => {
-    const match = (entry.dataset.search + " " + entry.textContent).toLowerCase().includes(term);
+    const match = !term || ((entry.dataset.search || "") + " " + entry.textContent).toLowerCase().includes(term);
     entry.hidden = !match;
     if (match) visible++;
+    if (term && match) { const detail = entry.querySelector("details"); if (detail) detail.open = true; }
   });
-  if (procedureCount) procedureCount.textContent = "Showing " + visible + " of " + procedureEntries.length + " procedures";
-  if (procedureNoResults) procedureNoResults.hidden = visible !== 0;
+  procedureSections.forEach(section => {
+    const list = section.querySelector(".procedure-list");
+    if (list) section.hidden = term.length > 0 && ![...list.querySelectorAll(".procedure-entry")].some(item => !item.hidden);
+  });
+  if (procedureCount) procedureCount.textContent = term ? ("Showing " + visible + " matching guides") : "Browse all 88 checklist guides and supplementary topics";
 }
 procedureSearch?.addEventListener("input", filterProcedures);
-procedureClear?.addEventListener("click", () => {
-  if (procedureSearch) { procedureSearch.value = ""; filterProcedures(); procedureSearch.focus(); }
-});
+procedureClear?.addEventListener("click", () => { if (procedureSearch) { procedureSearch.value = ""; filterProcedures(); procedureSearch.focus(); } });
+document.querySelectorAll(".chapter-card[href^='#']").forEach(card => card.addEventListener("click", event => {
+  const target = document.querySelector(card.getAttribute("href"));
+  if (target) { event.preventDefault(); target.scrollIntoView({behavior:"smooth",block:"start"}); history.replaceState(null,"",card.getAttribute("href")); }
+}));
