@@ -121,7 +121,7 @@ function filterMarketListings() {
     card.hidden = !match;
     if (match) shown++;
   });
-  if (marketCount) marketCount.textContent = "Showing " + shown + " sample listing" + (shown === 1 ? "" : "s");
+  if (marketCount) marketCount.textContent = shown + " published item" + (shown === 1 ? "" : "s") + " found";
   if (marketEmpty) marketEmpty.hidden = shown !== 0;
   document.querySelectorAll("[data-market-category]").forEach(button => {
     const active = button.dataset.marketCategory === category;
