@@ -156,3 +156,26 @@ document.querySelectorAll("#mainNav a[href]").forEach(link => {
     link.removeAttribute("aria-current");
   }
 });
+
+/* Search the clinical procedures library by title, topic or guide text. */
+const procedureSearch = document.querySelector("#procedureSearch");
+const procedureClear = document.querySelector("#procedureClear");
+const procedureEntries = [...document.querySelectorAll(".procedure-entry")];
+const procedureCount = document.querySelector("#procedureCount");
+const procedureNoResults = document.querySelector("#procedureNoResults");
+function filterProcedures() {
+  if (!procedureSearch) return;
+  const term = procedureSearch.value.trim().toLowerCase();
+  let visible = 0;
+  procedureEntries.forEach(entry => {
+    const match = (entry.dataset.search + " " + entry.textContent).toLowerCase().includes(term);
+    entry.hidden = !match;
+    if (match) visible++;
+  });
+  if (procedureCount) procedureCount.textContent = "Showing " + visible + " of " + procedureEntries.length + " procedures";
+  if (procedureNoResults) procedureNoResults.hidden = visible !== 0;
+}
+procedureSearch?.addEventListener("input", filterProcedures);
+procedureClear?.addEventListener("click", () => {
+  if (procedureSearch) { procedureSearch.value = ""; filterProcedures(); procedureSearch.focus(); }
+});
