@@ -160,28 +160,7 @@ marketPhoto?.addEventListener("change", () => {
 // Marketplace submission with photo upload is handled by marketplace-submit.js.
 filterMarketListings();
 
-// Community preview: posts are visible only until this page is refreshed.
-const postForm = document.querySelector("#postForm");
-const postList = document.querySelector("#postList");
-postForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const topic = document.querySelector("#postTopic").value;
-  const message = document.querySelector("#postText").value.trim();
-  if (!message) return;
-  const card = document.createElement("article");
-  card.className = "post-card";
-  const tag = document.createElement("span");
-  tag.className = "resource-tag";
-  tag.textContent = topic.toUpperCase();
-  const body = document.createElement("p");
-  body.textContent = message;
-  const note = document.createElement("small");
-  note.textContent = "Your local preview post";
-  card.append(tag, body, note);
-  postList.prepend(card);
-  postForm.reset();
-});
-
+// Shared community messaging is handled by community-chat.js.
 
 // Highlight the page currently being viewed in the shared navigation.
 const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
