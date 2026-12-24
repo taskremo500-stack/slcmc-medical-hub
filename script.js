@@ -57,7 +57,8 @@ function filterResources() {
   const topic = resourceTopic?.value || "all";
   let visible = 0;
   resourceCards.forEach(card => {
-    const matchesTerm = card.dataset.title.toLowerCase().includes(term);
+    const searchableText = (card.dataset.title + " " + card.textContent).toLowerCase();
+    const matchesTerm = searchableText.includes(term);
     const matchesCourse = course === "all" || card.dataset.course === course;
     const matchesType = type === "all" || card.dataset.type === type;
     const matchesTopic = topic === "all" || card.dataset.topic === topic;
