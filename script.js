@@ -95,30 +95,117 @@ function updateOsceProgress() {
 }
 checklist?.addEventListener("change", updateOsceProgress);
 
-// Marketplace preview: listings are held in this page only and are not shared.
+// Marketplace preview: student listings are stored in this browser only.
 const marketForm = document.querySelector("#marketForm");
-const listingGrid = document.querySelector("#listingGrid");
+const marketGrid = document.querySelector("#marketListingGrid");
+const marketSearch = document.querySelector("#marketSearch");
+const marketCategory = document.querySelector("#marketCategory");
+const marketCount = document.querySelector("#marketResultsCount");
+const marketEmpty = document.querySelector("#marketNoResults");
+const marketFormStatus = document.querySelector("#marketFormStatus");
+const marketFormPanel = document.querySelector("#marketForm");
+const marketShowForm = document.querySelector("#showListingForm");
+const marketHideForm = document.querySelector("#hideListingForm");
+const marketStorageKey = "slcmc-marketplace-listings-v1";
+let savedMarketListings = [];
+try {
+  savedMarketListings = JSON.parse(localStorage.getItem(marketStorageKey) || "[]");
+  if (!Array.isArray(savedMarketListings)) savedMarketListings = [];
+} catch (_) { savedMarketListings = []; }
+
+function marketCategoryName(value) {
+  return ({books:"BOOKS & NOTES",uniforms:"UNIFORMS",equipment:"CLINICAL EQUIPMENT",electronics:"ELECTRONICS",other:"OTHER"})[value] || "OTHER";
+}
+function renderSavedMarketListings() {
+  if (!marketGrid) return;
+  marketGrid.querySelectorAll("[data-user-listing]").forEach(card => card.remove());
+  savedMarketListings.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "market-item-card";
+    card.dataset.userListing = "true";
+    card.dataset.category = item.category;
+    card.dataset.search = (item.name + " " + item.description + " " + item.category).toLowerCase();
+    const visual = document.createElement("div");
+    visual.className = "market-item-visual";
+    const symbol = document.createElement("span");
+    symbol.textContent = ({books:"📚",uniforms:"🥼",equipment:"🩺",electronics:"💻",other:"＋"})[item.category] || "＋";
+    const category = document.createElement("small");
+    category.textContent = marketCategoryName(item.category);
+    visual.append(symbol, category);
+    const body = document.createElement("div");
+    body.className = "market-item-content";
+    const condition = document.createElement("span");
+    condition.className = "market-item-condition";
+    condition.textContent = item.condition;
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+    const description = document.createElement("p");
+    description.textContent = item.description || "Student listing";
+    const bottom = document.createElement("div");
+    bottom.className = "market-item-bottom";
+    const price = document.createElement("strong");
+    price.textContent = "KSh " + Number(item.price).toLocaleString("en-KE");
+    const note = document.createElement("span");
+    note.textContent = "Saved on this device";
+    bottom.append(price, note);
+    body.append(condition, title, description, bottom);
+    card.append(visual, body);
+    marketGrid.append(card);
+  });
+}
+function filterMarketListings() {
+  if (!marketGrid) return;
+  const term = (marketSearch?.value || "").trim().toLowerCase();
+  const category = marketCategory?.value || "all";
+  let shown = 0;
+  marketGrid.querySelectorAll(".market-item-card").forEach(card => {
+    const searchable = ((card.dataset.search || "") + " " + card.textContent).toLowerCase();
+    const match = (!term || searchable.includes(term)) && (category === "all" || card.dataset.category === category);
+    card.hidden = !match;
+    if (match) shown++;
+  });
+  if (marketCount) marketCount.textContent = "Showing " + shown + " listing" + (shown === 1 ? "" : "s");
+  if (marketEmpty) marketEmpty.hidden = shown !== 0;
+  document.querySelectorAll("[data-market-category]").forEach(button => {
+    const active = button.dataset.marketCategory === category;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+marketSearch?.addEventListener("input", filterMarketListings);
+marketCategory?.addEventListener("change", filterMarketListings);
+document.querySelectorAll("[data-market-category]").forEach(button => button.addEventListener("click", () => {
+  if (marketCategory) marketCategory.value = button.dataset.marketCategory;
+  filterMarketListings();
+}));
+marketShowForm?.addEventListener("click", () => {
+  marketFormPanel?.scrollIntoView({behavior:"smooth",block:"center"});
+  document.querySelector("#itemName")?.focus({preventScroll:true});
+});
+marketHideForm?.addEventListener("click", () => marketFormPanel?.classList.add("market-form-collapsed"));
 marketForm?.addEventListener("submit", event => {
   event.preventDefault();
-  const name = document.querySelector("#itemName").value.trim();
-  const price = Number(document.querySelector("#itemPrice").value);
-  const condition = document.querySelector("#itemCondition").value;
+  const name = document.querySelector("#itemName")?.value.trim();
+  const price = Number(document.querySelector("#itemPrice")?.value);
+  const condition = document.querySelector("#itemCondition")?.value;
+  const category = document.querySelector("#itemCategory")?.value;
+  const description = document.querySelector("#itemDescription")?.value.trim();
   if (!name || !Number.isFinite(price) || price < 0) return;
-  const card = document.createElement("article");
-  card.className = "listing-card";
-  const tag = document.createElement("span");
-  tag.className = "resource-tag";
-  tag.textContent = "YOUR PREVIEW";
-  const title = document.createElement("h3");
-  title.textContent = name;
-  const details = document.createElement("p");
-  details.textContent = condition + " · Local preview only";
-  const amount = document.createElement("strong");
-  amount.textContent = "KSh " + price.toLocaleString("en-KE");
-  card.append(tag, title, details, amount);
-  listingGrid.prepend(card);
+  savedMarketListings.unshift({name,price,condition,category,description});
+  try {
+    localStorage.setItem(marketStorageKey, JSON.stringify(savedMarketListings));
+    if (marketFormStatus) marketFormStatus.textContent = "Your listing has been saved on this device.";
+  } catch (_) {
+    savedMarketListings.shift();
+    if (marketFormStatus) marketFormStatus.textContent = "This browser could not save the listing. Please check your browser storage settings.";
+    return;
+  }
   marketForm.reset();
+  renderSavedMarketListings();
+  filterMarketListings();
 });
+renderSavedMarketListings();
+filterMarketListings();
 
 // Community preview: posts are visible only until this page is refreshed.
 const postForm = document.querySelector("#postForm");
