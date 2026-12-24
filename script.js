@@ -179,6 +179,7 @@ document.querySelectorAll("[data-market-category]").forEach(button => button.add
   filterMarketListings();
 }));
 marketShowForm?.addEventListener("click", () => {
+  marketFormPanel?.classList.remove("market-form-collapsed");
   marketFormPanel?.scrollIntoView({behavior:"smooth",block:"center"});
   document.querySelector("#itemName")?.focus({preventScroll:true});
 });
