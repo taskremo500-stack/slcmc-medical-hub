@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Browse student listings for textbooks, uniforms and learning essentials at SLCMC.">
 <meta name="theme-color" content="#103b4a"><title>Student Marketplace | SLCMC Medical Hub</title>
-<link rel="stylesheet" href="styles.css?v=marketplace-clean-live-20261224"><script src="script.js?v=marketplace-clean-live-20261224" defer></script><script type="module" src="marketplace.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=marketplace-clean-live-20261224"><script src="script.js?v=marketplace-photo-upload-20261224" defer></script><script type="module" src="marketplace.js?v=2"></script><script type="module" src="marketplace-submit.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,8 +37,8 @@
 <div class="market-form-row"><div><label for="itemPrice">Price (KSh)</label><input id="itemPrice" type="number" min="0" step="1" required placeholder="e.g. 1200"></div><div><label for="itemCondition">Condition</label><select id="itemCondition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></div></div>
 <label for="itemCategory">Category</label><select id="itemCategory"><option value="books">Books & notes</option><option value="uniforms">Uniforms</option><option value="equipment">Clinical equipment</option><option value="electronics">Electronics</option><option value="other">Other</option></select>
 <label for="itemDescription">Short description</label><textarea id="itemDescription" rows="3" maxlength="220" placeholder="Describe the item and its condition"></textarea>
-<label for="itemPhoto">Item photo (required)</label><input id="itemPhoto" type="file" accept="image/*" required><img id="itemPhotoPreview" class="market-photo-preview" alt="Selected item photo preview" hidden>
-<button class="button button-dark" type="submit">Send submission on WhatsApp →</button><p class="tool-note">WhatsApp will open with the item details. Please attach the selected photo in the WhatsApp chat before sending. Your item will not be published automatically.</p><p class="market-form-status" id="marketFormStatus" aria-live="polite"></p>
+<label for="itemPhoto">Item photo (JPG, PNG or WebP; max 5 MB)</label><input id="itemPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><img id="itemPhotoPreview" class="market-photo-preview" alt="Selected item photo preview" hidden>
+<button class="button button-dark" type="submit">Upload photo & send on WhatsApp →</button><p class="tool-note">Your photo is uploaded and its link is included in the WhatsApp message automatically. The item is not published until the administrator approves it.</p><p class="market-form-status" id="marketFormStatus" aria-live="polite"></p>
 </form>
 </section>
 <section class="market-guidelines"><p><strong>Trade safely.</strong> Check an item's condition, agree on details before meeting, and choose a safe public place. SLCMC Medical Hub does not process payments or guarantee transactions.</p></section>
