@@ -26,6 +26,7 @@ let recordedVoice = null;
 let previewUrl = null;
 let recordingStartedAt = 0;
 let recordingInterval = null;
+let discardCurrentRecording = false;
 
 function setStatus(message, isError = false) {
   statusLine.textContent = message;
@@ -77,13 +78,15 @@ async function startRecording() {
     const mimeType = mimeChoices.find(type => MediaRecorder.isTypeSupported(type));
     mediaRecorder = new MediaRecorder(mediaStream, mimeType ? { mimeType } : undefined);
     audioChunks = [];
+    discardCurrentRecording = false;
     mediaRecorder.addEventListener("dataavailable", event => {
       if (event.data && event.data.size) audioChunks.push(event.data);
     });
     mediaRecorder.addEventListener("stop", () => {
       const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
       stopTracks();
-      showRecordedVoice(blob);
+      if (!discardCurrentRecording) showRecordedVoice(blob);
+      else audioChunks = [];
       recordButton.classList.remove("is-recording");
       recordLabel.textContent = "Record again";
       recordingPanel.hidden = true;
@@ -112,6 +115,7 @@ function stopRecording() {
   }
 }
 function discardRecording() {
+  discardCurrentRecording = true;
   if (mediaRecorder?.state === "recording") {
     mediaRecorder.onstop = null;
     mediaRecorder.stop();
