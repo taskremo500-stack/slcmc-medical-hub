@@ -52,3 +52,21 @@ with check (
   and (storage.foldername(name))[1] = 'files'
   and lower(storage.extension(name)) = 'pdf'
 );
+
+
+-- Allow only the SLCMC administrator to remove stored community attachments.
+drop policy if exists "Only SLCMC admin can delete community voice notes" on storage.objects;
+create policy "Only SLCMC admin can delete community voice notes"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'community-voice-notes'
+  and auth.uid() = '2199a523-73cc-427f-9b22-71f408e41802'::uuid
+);
+
+drop policy if exists "Only SLCMC admin can delete community study PDFs" on storage.objects;
+create policy "Only SLCMC admin can delete community study PDFs"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'community-study-files'
+  and auth.uid() = '2199a523-73cc-427f-9b22-71f408e41802'::uuid
+);
