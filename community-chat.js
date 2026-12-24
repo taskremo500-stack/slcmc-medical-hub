@@ -4,26 +4,132 @@ const list = document.querySelector("#communityMessages");
 const form = document.querySelector("#communityMessageForm");
 const messageInput = document.querySelector("#communityMessage");
 const nameInput = document.querySelector("#communityName");
-const voiceInput = document.querySelector("#communityVoice");
-const voiceName = document.querySelector("#communityVoiceName");
 const sendButton = document.querySelector("#communitySend");
 const statusLine = document.querySelector("#communityStatus");
+const recordButton = document.querySelector("#communityRecord");
+const recordLabel = document.querySelector("#communityRecordLabel");
+const recordingPanel = document.querySelector("#communityRecordingPanel");
+const recordingTime = document.querySelector("#communityRecordingTime");
+const discardButton = document.querySelector("#communityDiscardVoice");
+const voicePreview = document.querySelector("#communityVoicePreview");
+const previewAudio = document.querySelector("#communityPreviewAudio");
+const removeVoiceButton = document.querySelector("#communityRemoveVoice");
 if (!list || !form) throw new Error("Community chat elements are missing.");
 
 const VOICE_BUCKET = "community-voice-notes";
 const MAX_AUDIO_BYTES = 15 * 1024 * 1024;
 let sending = false;
+let mediaRecorder = null;
+let mediaStream = null;
+let audioChunks = [];
+let recordedVoice = null;
+let previewUrl = null;
+let recordingStartedAt = 0;
+let recordingInterval = null;
 
 function setStatus(message, isError = false) {
   statusLine.textContent = message;
   statusLine.classList.toggle("is-error", isError);
+}
+function formatDuration(seconds) {
+  return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+}
+function stopTracks() {
+  mediaStream?.getTracks().forEach(track => track.stop());
+  mediaStream = null;
+}
+function clearRecordingTimer() {
+  if (recordingInterval) clearInterval(recordingInterval);
+  recordingInterval = null;
+}
+function clearVoicePreview() {
+  recordedVoice = null;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  previewAudio.pause();
+  previewAudio.removeAttribute("src");
+  voicePreview.hidden = true;
+}
+function showRecordedVoice(blob) {
+  if (!blob || !blob.size) {
+    setStatus("No audio was captured. Please try recording again.", true);
+    return;
+  }
+  if (blob.size > MAX_AUDIO_BYTES) {
+    setStatus("That recording is larger than 15 MB. Please record a shorter note.", true);
+    return;
+  }
+  recordedVoice = new File([blob], "voice-note." + (blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm"), { type: blob.type || "audio/webm" });
+  previewUrl = URL.createObjectURL(recordedVoice);
+  previewAudio.src = previewUrl;
+  voicePreview.hidden = false;
+  setStatus("Voice note ready. Listen before sending, or record again.");
+}
+async function startRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    setStatus("Voice recording is not supported by this browser. Try the latest Chrome or Safari.", true);
+    return;
+  }
+  try {
+    clearVoicePreview();
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeChoices = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    const mimeType = mimeChoices.find(type => MediaRecorder.isTypeSupported(type));
+    mediaRecorder = new MediaRecorder(mediaStream, mimeType ? { mimeType } : undefined);
+    audioChunks = [];
+    mediaRecorder.addEventListener("dataavailable", event => {
+      if (event.data && event.data.size) audioChunks.push(event.data);
+    });
+    mediaRecorder.addEventListener("stop", () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+      stopTracks();
+      showRecordedVoice(blob);
+      recordButton.classList.remove("is-recording");
+      recordLabel.textContent = "Record again";
+      recordingPanel.hidden = true;
+    }, { once: true });
+    mediaRecorder.start(250);
+    recordingStartedAt = Date.now();
+    recordingPanel.hidden = false;
+    recordingTime.textContent = "00:00";
+    recordButton.classList.add("is-recording");
+    recordLabel.textContent = "Stop recording";
+    setStatus("Recording. Tap Stop recording when you are finished.");
+    recordingInterval = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - recordingStartedAt) / 1000);
+      recordingTime.textContent = formatDuration(elapsed);
+      if (elapsed >= 180) stopRecording();
+    }, 250);
+  } catch (error) {
+    stopTracks();
+    setStatus(error.name === "NotAllowedError" ? "Microphone permission was denied. Allow microphone access in your browser settings." : "Could not start the microphone. Check that your microphone is connected.", true);
+  }
+}
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    clearRecordingTimer();
+    mediaRecorder.stop();
+  }
+}
+function discardRecording() {
+  if (mediaRecorder?.state === "recording") {
+    mediaRecorder.onstop = null;
+    mediaRecorder.stop();
+  }
+  clearRecordingTimer();
+  stopTracks();
+  audioChunks = [];
+  recordingPanel.hidden = true;
+  recordButton.classList.remove("is-recording");
+  recordLabel.textContent = "Record voice";
+  clearVoicePreview();
+  setStatus("Voice recording discarded.");
 }
 
 function renderMessage(message) {
   const article = document.createElement("article");
   article.className = "community-message";
   article.dataset.messageId = message.id;
-
   const top = document.createElement("div");
   top.className = "community-message-top";
   const sender = document.createElement("strong");
@@ -33,21 +139,26 @@ function renderMessage(message) {
   time.dateTime = date.toISOString();
   time.textContent = date.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   top.append(sender, time);
-
-  const content = document.createElement("p");
-  content.className = "community-message-text";
-  content.textContent = message.message_text || (message.voice_path ? "Voice note" : "");
-
-  article.append(top, content);
+  article.append(top);
+  if (message.message_text) {
+    const content = document.createElement("p");
+    content.className = "community-message-text";
+    content.textContent = message.message_text;
+    article.append(content);
+  }
   if (message.voice_path) {
+    const voice = document.createElement("div");
+    voice.className = "community-message-voice";
+    const icon = document.createElement("span");
+    icon.textContent = "🎙";
+    icon.setAttribute("aria-hidden", "true");
     const audio = document.createElement("audio");
     audio.controls = true;
     audio.preload = "none";
     audio.src = supabase.storage.from(VOICE_BUCKET).getPublicUrl(message.voice_path).data.publicUrl;
-    audio.className = "community-audio";
-    article.append(audio);
+    voice.append(icon, audio);
+    article.append(voice);
   }
-
   const report = document.createElement("button");
   report.type = "button";
   report.className = "community-report";
@@ -55,93 +166,76 @@ function renderMessage(message) {
   report.addEventListener("click", async () => {
     const reason = window.prompt("Why are you reporting this message?");
     if (!reason?.trim()) return;
-    const { error } = await supabase.from("community_reports").insert({
-      message_id: message.id,
-      reason: reason.trim().slice(0, 500)
-    });
-    if (error) {
-      setStatus("Could not submit the report. Please try again.", true);
-    } else {
-      report.disabled = true;
-      report.textContent = "Reported";
-      setStatus("Thank you. Your report has been sent to the moderation team.");
-    }
+    const { error } = await supabase.from("community_reports").insert({ message_id: message.id, reason: reason.trim().slice(0, 500) });
+    if (error) setStatus("Could not submit the report. Please try again.", true);
+    else { report.disabled = true; report.textContent = "Reported"; setStatus("Thank you. Your report has been sent."); }
   });
   article.append(report);
   return article;
 }
-
 function addMessage(message) {
   if (list.querySelector('[data-message-id="' + message.id + '"]')) return;
-  const placeholder = list.querySelector(".community-loading, .community-empty");
-  placeholder?.remove();
+  list.querySelector(".community-loading, .community-empty")?.remove();
   list.append(renderMessage(message));
   list.scrollTop = list.scrollHeight;
 }
-
 async function loadMessages() {
-  const { data, error } = await supabase
-    .from("community_messages")
+  const { data, error } = await supabase.from("community_messages")
     .select("id, sender_name, message_text, voice_path, created_at")
-    .order("created_at", { ascending: true })
-    .limit(100);
+    .order("created_at", { ascending: true }).limit(100);
   if (error) {
     list.replaceChildren();
-    setStatus("The shared chat database is not ready yet. The administrator must run community-setup.sql in Supabase.", true);
+    setStatus("Chat database setup is still needed. Run community-setup.sql in Supabase.", true);
     return;
   }
   list.replaceChildren();
   if (!data.length) {
     const empty = document.createElement("p");
     empty.className = "community-empty";
-    empty.textContent = "No messages yet. Start the academic conversation.";
+    empty.textContent = "No messages yet. Say hello and start the conversation.";
     list.append(empty);
-  } else {
-    data.forEach(message => list.append(renderMessage(message)));
-  }
+  } else data.forEach(message => list.append(renderMessage(message)));
   list.scrollTop = list.scrollHeight;
-  setStatus("Connected. Messages are shared with the community.");
+  setStatus("Connected · New messages appear here automatically.");
 }
 
-voiceInput?.addEventListener("change", () => {
-  const file = voiceInput.files?.[0];
-  voiceName.textContent = file ? file.name : "No voice note selected";
-  if (file && (!file.type.startsWith("audio/") || file.size > MAX_AUDIO_BYTES)) {
-    voiceInput.value = "";
-    voiceName.textContent = "No voice note selected";
-    setStatus("Choose an audio file smaller than 15 MB.", true);
-  }
+recordButton?.addEventListener("click", () => {
+  if (mediaRecorder?.state === "recording") stopRecording();
+  else startRecording();
+});
+discardButton?.addEventListener("click", discardRecording);
+removeVoiceButton?.addEventListener("click", () => {
+  clearVoicePreview();
+  recordLabel.textContent = "Record voice";
+  setStatus("Voice note removed.");
 });
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending) return;
+  if (mediaRecorder?.state === "recording") {
+    setStatus("Stop your recording before sending.", true);
+    return;
+  }
   const messageText = messageInput.value.trim();
-  const voiceFile = voiceInput.files?.[0] || null;
-  if (!messageText && !voiceFile) {
-    setStatus("Write a message or choose a voice note.", true);
+  if (!messageText && !recordedVoice) {
+    setStatus("Write a message or record a voice note first.", true);
     return;
   }
-  if (voiceFile && (!voiceFile.type.startsWith("audio/") || voiceFile.size > MAX_AUDIO_BYTES)) {
-    setStatus("Choose an audio file smaller than 15 MB.", true);
-    return;
-  }
-
   sending = true;
   sendButton.disabled = true;
   sendButton.textContent = "Sending…";
-  let voicePath = null;
   try {
-    if (voiceFile) {
-      const extension = (voiceFile.name.split(".").pop() || "audio").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) || "audio";
+    let voicePath = null;
+    if (recordedVoice) {
+      const extension = recordedVoice.type.includes("mp4") ? "m4a" : recordedVoice.type.includes("ogg") ? "ogg" : "webm";
       voicePath = "voice/" + crypto.randomUUID() + "." + extension;
-      const { error: uploadError } = await supabase.storage.from(VOICE_BUCKET).upload(voicePath, voiceFile, {
-        contentType: voiceFile.type,
+      const { error: uploadError } = await supabase.storage.from(VOICE_BUCKET).upload(voicePath, recordedVoice, {
+        contentType: recordedVoice.type,
         upsert: false
       });
       if (uploadError) throw uploadError;
     }
-
     const { data, error } = await supabase.from("community_messages").insert({
       sender_name: nameInput.value.trim().slice(0, 40) || "SLCMC Student",
       message_text: messageText,
@@ -150,27 +244,22 @@ form.addEventListener("submit", async event => {
     if (error) throw error;
     addMessage(data);
     messageInput.value = "";
-    voiceInput.value = "";
-    voiceName.textContent = "No voice note selected";
-    setStatus("Your message has been shared.");
+    clearVoicePreview();
+    recordLabel.textContent = "Record voice";
+    setStatus("Message sent to the community.");
   } catch (error) {
-    console.error("Community message error:", error);
-    setStatus(error.message || "Message could not be sent. Please try again.", true);
+    console.error("Community send failed:", error);
+    setStatus(error.message || "Could not send your message. Please try again.", true);
   } finally {
     sending = false;
     sendButton.disabled = false;
-    sendButton.textContent = "Send message →";
+    sendButton.innerHTML = 'Send <span aria-hidden="true">➤</span>';
   }
 });
 
 supabase.channel("slcmc-community-messages")
-  .on("postgres_changes", { event: "INSERT", schema: "public", table: "community_messages" }, payload => {
-    addMessage(payload.new);
-  })
+  .on("postgres_changes", { event: "INSERT", schema: "public", table: "community_messages" }, payload => addMessage(payload.new))
   .subscribe(status => {
-    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-      setStatus("Live updates are temporarily unavailable. Refresh to check for new messages.", true);
-    }
+    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setStatus("Live updates are unavailable. Refresh to reconnect.", true);
   });
-
 loadMessages();
