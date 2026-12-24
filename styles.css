@@ -332,3 +332,22 @@ main .home-services a.home-service-card:hover{transform:translateY(-6px)!importa
 @media(max-width:900px){.course-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.course-choice-grid{grid-template-columns:1fr}.course-choice-card{min-height:260px}}
 @media(prefers-reduced-motion:reduce){.course-choice-card{transition:none}.course-choice-card:hover{transform:none}}
+
+
+/* Nursing library: Block 0 through Block 5 */
+.nursing-block-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 38px}
+.nursing-block-card{display:flex;flex-direction:column;gap:12px;min-height:170px;padding:23px;border:1px solid #d9e4dc;border-radius:12px;color:#173d47;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.nursing-block-card:hover{transform:translateY(-4px);box-shadow:0 13px 26px rgba(22,54,55,.1)}
+.nursing-block-card>span{font:10px var(--mono);letter-spacing:.1em;color:#647775}
+.nursing-block-card strong{font:800 27px var(--display)}
+.nursing-block-card small{margin-top:auto;font:700 11px var(--sans)}
+.block-zero{background:#e7f2ff;border-color:#c8def7}.block-one{background:#e8f5e9;border-color:#c9e5ce}.block-two{background:#fff0e5;border-color:#f4d5bd}.block-three{background:#f0eaff;border-color:#d9cef4}.block-four{background:#fff7d9;border-color:#eee0a8}.block-five{background:#e1f5f3;border-color:#bfe4df}
+.nursing-block-list{display:grid;gap:14px}
+.nursing-block-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 25px;border:1px solid #dfe7e1;border-radius:10px;background:#fff;scroll-margin-top:25px}
+.nursing-block-panel h3{margin:4px 0 7px;font:800 21px var(--display);color:#173d47}
+.nursing-block-panel p:not(.eyebrow){margin:0;color:#66766f;font:13px/1.6 var(--sans)}
+.nursing-block-panel .eyebrow{margin:0;color:#718477;font:10px var(--mono);letter-spacing:.1em}
+.block-empty{flex:none;padding:9px 12px;border-radius:20px;background:#f3f6f1;color:#68786e;font:11px var(--sans)}
+@media(max-width:850px){.nursing-block-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nursing-block-grid{grid-template-columns:1fr}.nursing-block-panel{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.nursing-block-card{transition:none}.nursing-block-card:hover{transform:none}}
